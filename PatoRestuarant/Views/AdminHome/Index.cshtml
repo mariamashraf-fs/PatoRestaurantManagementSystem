@@ -1,0 +1,350 @@
+﻿@{
+    Layout = "_AdminLayout";
+}
+
+@model AdminHomeViewModel
+
+@section breadcrumb {
+    <div class="row px-3 mt-3">
+        <div class="col-12">
+            <div class="page-breadcrumb-custom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="breadcrumb-title d-flex align-items-center gap-2">
+                    <i class="fa fa-tachometer" style="color: #3b82f6; font-size: 1.15rem;"></i>
+                    <span>Admin Dashboard</span>
+                </div>
+
+                <nav aria-label="breadcrumb">
+                    <ul class="custom-breadcrumb">
+                        <li>
+                            <a asp-controller="Home" asp-action="Index">
+                                <i class="fa fa-globe me-1"></i> Website Home
+                            </a>
+                        </li>
+                        <li class="breadcrumb-separator">
+                            <i class="fa fa-chevron-right"></i>
+                        </li>
+                        <li class="active-item">
+                            Admin Home
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="container-fluid px-0">
+
+    <!-- ================= Statistics ================= -->
+    <div class="row g-3 mb-4">
+
+        <!-- Users -->
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card-modern card-completed h-100">
+                <div>
+                    <div class="stat-label-modern">Total Users</div>
+                    <div class="stat-number-modern">@Model.TotalUsers</div>
+                </div>
+                <div class="icon-box-modern icon-box-completed">
+                    <i class="fa fa-users"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reservations -->
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card-modern card-confirmed h-100">
+                <div>
+                    <div class="stat-label-modern">Reservations</div>
+                    <div class="stat-number-modern">@Model.TotalReservations</div>
+                </div>
+                <div class="icon-box-modern icon-box-confirmed">
+                    <i class="fa fa-calendar-check"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Items -->
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card-modern card-total h-100">
+                <div>
+                    <div class="stat-label-modern">Menu Items</div>
+                    <div class="stat-number-modern">@Model.TotalMenuItems</div>
+                </div>
+                <div class="icon-box-modern icon-box-total">
+                    <i class="mdi mdi-food" style="font-size: 2rem;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tables -->
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card-modern card-teal h-100">
+                <div>
+                    <div class="stat-label-modern">Tables</div>
+                    <div class="stat-number-modern">@Model.TotalTables</div>
+                </div>
+                <div class="icon-box-modern icon-box-teal">
+                    <i class="fa fa-table"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card-modern card-pending h-100">
+                <div>
+                    <div class="stat-label-modern">Reviews</div>
+                    <div class="stat-number-modern">@Model.TotalReviews</div>
+                </div>
+                <div class="icon-box-modern icon-box-pending">
+                    <i class="fa fa-star"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Unread Messages -->
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card-modern card-cancelled h-100">
+                <div>
+                    <div class="stat-label-modern">Unread Messages</div>
+                    <div class="stat-number-modern text-danger">@Model.UnreadMessages</div>
+                </div>
+                <div class="icon-box-modern icon-box-cancelled">
+                    <i class="fa fa-envelope"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events -->
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card-modern card-purple h-100">
+                <div>
+                    <div class="stat-label-modern">Active Events</div>
+                    <div class="stat-number-modern">@Model.ActiveEvents</div>
+                </div>
+                <div class="icon-box-modern icon-box-purple">
+                    <i class="fa fa-calendar"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blogs -->
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card-modern card-completed h-100">
+                <div>
+                    <div class="stat-label-modern">Published Blogs</div>
+                    <div class="stat-number-modern">@Model.PublishedBlogs</div>
+                </div>
+                <div class="icon-box-modern icon-box-completed">
+                    <i class="fa fa-list-alt"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= Upcoming Reservations + Events ================= -->
+    <div class="row mb-4">
+
+        <!-- Upcoming Reservations -->
+        <div class="col-lg-7 mb-4 mb-lg-0">
+            <div class="dashboard-card p-4 h-100">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h5 class="fw-bold mb-1 text-dark">Upcoming Reservations</h5>
+                        <p class="text-muted small mb-0">Latest bookings scheduled for today and beyond.</p>
+                    </div>
+                    <a asp-controller="AdminReservations" asp-action="Index" class="btn btn-sm" style="background-color: #f1f5f9; color: #0f172a; font-weight: 600; border-radius: 8px;">
+                        View All
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-modern align-middle text-center">
+                        <thead>
+                            <tr>
+                                <th class="text-start">Customer</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Guests</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.UpcomingReservations != null && Model.UpcomingReservations.Any())
+                            {
+                                @foreach (var reservation in Model.UpcomingReservations)
+                                {
+                                    <tr>
+                                        <td class="text-start">
+                                            <span class="fw-bold text-dark">@reservation.CustomerName</span>
+                                        </td>
+                                        <td>
+                                            <span class="text-muted small fw-semibold">@reservation.ReservationDate.ToString("dd MMM yyyy")</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-light text-dark border">@DateTime.Today.Add(reservation.StartTime).ToString("hh:mm tt")</span>
+                                        </td>
+                                        <td>
+                                            <span class="text-dark"><i class="fa fa-user me-1 text-muted small"></i> @reservation.GuestCount</span>
+                                        </td>
+                                        <td>
+                                            @if (reservation.Status == ReservationStatus.Confirmed)
+                                            {
+                                                <span class="pill-badge pill-approved">Confirmed</span>
+                                            }
+                                            else if (reservation.Status == ReservationStatus.Pending)
+                                            {
+                                                <span class="pill-badge pill-pending">Pending</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="pill-badge pill-inactive">@reservation.Status</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center py-5">
+                                        <i class="fa fa-calendar-times-o fa-2x text-muted mb-2 d-block"></i>
+                                        <span class="text-muted">No upcoming reservations.</span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Upcoming Events -->
+        <div class="col-lg-5">
+            <div class="dashboard-card p-4 h-100">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h5 class="fw-bold mb-1 text-dark">Upcoming Events</h5>
+                        <p class="text-muted small mb-0">Scheduled events in the near future.</p>
+                    </div>
+                    <a asp-controller="AdminEvent" asp-action="Index" class="btn btn-sm" style="background-color: #f1f5f9; color: #0f172a; font-weight: 600; border-radius: 8px;">
+                        View All
+                    </a>
+                </div>
+
+                <div>
+                    @if (Model.UpcomingEvents != null && Model.UpcomingEvents.Any())
+                    {
+                        @foreach (var eventItem in Model.UpcomingEvents)
+                        {
+                            <div class="event-list-item d-flex align-items-center">
+                                <div class="icon-box-modern icon-box-purple me-3" style="width: 44px; height: 44px; font-size: 1.1rem;">
+                                    <i class="fa fa-calendar"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1 fw-bold text-dark" style="font-size: 0.95rem;">@eventItem.Title</h6>
+                                    <small class="text-muted fw-semibold">
+                                        <i class="fa fa-clock-o me-1"></i> @eventItem.EventDate.ToString("dd MMM yyyy - hh:mm tt")
+                                    </small>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="fa fa-calendar-o fa-2x text-muted mb-2 d-block"></i>
+                            <span class="text-muted">No upcoming events.</span>
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= Recent Messages ================= -->
+    <div class="row">
+        <div class="col-12">
+            <div class="dashboard-card p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h5 class="fw-bold mb-1 text-dark">Recent Messages</h5>
+                        <p class="text-muted small mb-0">Latest inquiries and feedback from customers.</p>
+                    </div>
+                    <a asp-controller="AdminMessage" asp-action="Index" class="btn btn-sm" style="background-color: #f1f5f9; color: #0f172a; font-weight: 600; border-radius: 8px;">
+                        View All
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-modern align-middle text-center">
+                        <thead>
+                            <tr>
+                                <th class="text-start">Sender</th>
+                                <th>Email</th>
+                                <th class="text-start">Subject</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.RecentMessages != null && Model.RecentMessages.Any())
+                            {
+                                @foreach (var message in Model.RecentMessages)
+                                {
+                                    <tr>
+                                        <td class="text-start">
+                                            <span class="fw-bold text-dark">@message.SenderName</span>
+                                        </td>
+                                        <td>
+                                            <span class="text-muted small">@message.SenderEmail</span>
+                                        </td>
+                                        <td class="text-start">
+                                            <span class="text-dark fw-semibold">@message.Subject</span>
+                                        </td>
+                                        <td>
+                                            <span class="text-muted small">@message.SentAt.ToString("dd MMM yyyy - hh:mm tt")</span>
+                                        </td>
+                                        <td>
+                                            @if (message.IsRead)
+                                            {
+                                                <span class="pill-badge pill-inactive">
+                                                    <i class="fa fa-envelope-open-o me-1"></i> Read
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="pill-badge pill-danger">
+                                                    <i class="fa fa-envelope me-1"></i> Unread
+                                                </span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center py-5">
+                                        <i class="fa fa-inbox fa-2x text-muted mb-2 d-block"></i>
+                                        <span class="text-muted">No messages found.</span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

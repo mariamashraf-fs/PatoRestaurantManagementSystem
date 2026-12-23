@@ -1,0 +1,222 @@
+﻿@model PatoRestuarant.Models.User
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = $"User Details - {Model.FullName}";
+}
+
+<!-- Breadcrumb -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="page-breadcrumb-custom d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+                <h4 class="breadcrumb-title mb-1">User Profile</h4>
+                <ul class="custom-breadcrumb">
+                    <li><a asp-controller="AdminHome" asp-action="Index">Dashboard</a></li>
+                    <li class="breadcrumb-separator"><i class="fa fa-angle-right"></i></li>
+                    <li><a asp-controller="AdminUsers" asp-action="Index">Users</a></li>
+                    <li class="breadcrumb-separator"><i class="fa fa-angle-right"></i></li>
+                    <li class="active-item">@Model.FullName</li>
+                </ul>
+            </div>
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary d-inline-flex align-items-center gap-2" style="border-radius: 10px; font-weight: 600;">
+                    <i class="fa fa-pencil-alt"></i> Edit User
+                </a>
+                <a asp-action="Index" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2" style="border-radius: 10px; font-weight: 600;">
+                    <i class="fa fa-arrow-left"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- User Info Sidebar -->
+    <div class="col-lg-4">
+        <div class="profile-card-modern p-4 text-center">
+            @{
+                string initials = !string.IsNullOrWhiteSpace(Model.FullName)
+                    ? string.Join("", Model.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(s => s[0]))
+                    : "U";
+            }
+            <div class="d-flex justify-content-center mb-3">
+                <div class="profile-avatar-large">
+                    @initials.ToUpper()
+                </div>
+            </div>
+
+            <h4 class="fw-bold text-dark mb-1">@Model.FullName</h4>
+            <p class="text-muted small mb-3">User ID: #@Model.Id</p>
+
+            <div class="mb-4">
+                @if (Model.Role == "Admin")
+                {
+                    <span class="badge-role badge-role-admin"><i class="fa fa-shield-alt"></i> Administrator</span>
+                }
+                else if (Model.Role == "Employee")
+                {
+                    <span class="badge-role badge-role-employee"><i class="fa fa-id-badge"></i> Employee</span>
+                }
+                else
+                {
+                    <span class="badge-role badge-role-customer"><i class="fa fa-user"></i> Customer</span>
+                }
+            </div>
+
+            <hr class="my-4" style="border-color: #f1f5f9;" />
+
+            <div class="text-start">
+                <div class="mb-3">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-1">Email Address</label>
+                    <div class="d-flex align-items-center gap-2 text-dark fw-medium">
+                        <i class="fa fa-envelope text-primary"></i>
+                        <a href="mailto:@Model.Email" class="text-decoration-none text-dark">@Model.Email</a>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-1">Phone Number</label>
+                    <div class="d-flex align-items-center gap-2 text-dark fw-medium">
+                        <i class="fa fa-phone text-success"></i>
+                        <span>@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)</span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-1">Member Since</label>
+                    <div class="d-flex align-items-center gap-2 text-dark fw-medium">
+                        <i class="fa fa-calendar-alt text-warning"></i>
+                        <span>@Model.CreatedAt.ToString("MMMM dd, yyyy")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Activities Tabs -->
+    <div class="col-lg-8">
+        <div class="profile-card-modern p-4">
+            <ul class="nav nav-tabs-modern mb-4" id="userTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="reservations-tab" data-bs-toggle="tab" data-bs-target="#reservations" type="button" role="tab">
+                        <i class="fa fa-calendar-check me-1"></i> Reservations (@(Model.Reservations?.Count ?? 0))
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab">
+                        <i class="fa fa-star me-1"></i> Reviews (@(Model.Reviews?.Count ?? 0))
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="messages-tab" data-bs-toggle="tab" data-bs-target="#messages" type="button" role="tab">
+                        <i class="fa fa-envelope me-1"></i> Messages (@(Model.Messages?.Count ?? 0))
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="userTabsContent">
+                <!-- Reservations Tab -->
+                <div class="tab-pane fade show active" id="reservations" role="tabpanel">
+                    @if (Model.Reservations != null && Model.Reservations.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Guests</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var res in Model.Reservations.OrderByDescending(r => r.ReservationDate))
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">@res.ReservationDate.ToString("MMM dd, yyyy")</td>
+                                            <td>@res.StartTime.ToString(@"hh\:mm") - @res.EndTime.ToString(@"hh\:mm")</td>
+                                            <td><span class="badge bg-light text-dark">@res.GuestCount People</span></td>
+                                            <td><span class="badge bg-secondary">@res.Status</span></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 text-muted">
+                            <i class="fa fa-calendar-times fs-1 d-block mb-2"></i>
+                            <p class="mb-0">No reservations made by this user yet.</p>
+                        </div>
+                    }
+                </div>
+
+                <!-- Reviews Tab -->
+                <div class="tab-pane fade" id="reviews" role="tabpanel">
+                    @if (Model.Reviews != null && Model.Reviews.Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var rev in Model.Reviews.OrderByDescending(r => r.ReviewDate))
+                            {
+                                <div class="list-group-item px-0 py-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="text-warning">
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                <i class="fa @(i <= rev.Rating ? "fa-star" : "fa-star-o")"></i>
+                                            }
+                                        </div>
+                                        <span class="badge @(rev.IsApproved ? "bg-success" : "bg-warning text-dark")">
+                                            @(rev.IsApproved ? "Approved" : "Pending Approval")
+                                        </span>
+                                    </div>
+                                    <p class="mb-1 text-dark">"@rev.Comment"</p>
+                                    <small class="text-muted">@rev.ReviewDate.ToString("MMM dd, yyyy - hh:mm tt")</small>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 text-muted">
+                            <i class="fa fa-star-half-alt fs-1 d-block mb-2"></i>
+                            <p class="mb-0">No reviews submitted by this user yet.</p>
+                        </div>
+                    }
+                </div>
+
+                <!-- Messages Tab -->
+                <div class="tab-pane fade" id="messages" role="tabpanel">
+                    @if (Model.Messages != null && Model.Messages.Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var msg in Model.Messages.OrderByDescending(m => m.SentAt))
+                            {
+                                <div class="list-group-item px-0 py-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <h6 class="fw-bold mb-0">@(string.IsNullOrWhiteSpace(msg.Subject) ? "No Subject" : msg.Subject)</h6>
+                                        <small class="text-muted">@msg.SentAt.ToString("MMM dd, yyyy")</small>
+                                    </div>
+                                    <p class="mb-2 text-muted small">@msg.MessageBody</p>
+                                    <div>
+                                        <span class="badge @(msg.IsReplied ? "bg-primary" : (msg.IsRead ? "bg-info" : "bg-warning text-dark"))">
+                                            @(msg.IsReplied ? "Replied" : (msg.IsRead ? "Read" : "Unread"))
+                                        </span>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 text-muted">
+                            <i class="fa fa-envelope-open fs-1 d-block mb-2"></i>
+                            <p class="mb-0">No messages sent by this user.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

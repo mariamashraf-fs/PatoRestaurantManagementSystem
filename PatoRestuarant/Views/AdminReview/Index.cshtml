@@ -1,0 +1,182 @@
+﻿@model PatoRestuarant.Models.ViewModels.ReviewsDashboardViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Customer Reviews";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="page-breadcrumb-custom d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="breadcrumb-title d-flex align-items-center gap-2">
+                <i class="fa fa-star" style="color: #f59e0b; font-size: 1.15rem;"></i>
+                <span>Reviews Dashboard</span>
+            </div>
+
+            <nav aria-label="breadcrumb">
+                <ul class="custom-breadcrumb">
+                    <li>
+                        <a asp-controller="Home" asp-action="Index">
+                            <i class="fa fa-globe me-1"></i> Website Home
+                        </a>
+                    </li>
+                    <li class="breadcrumb-separator">
+                        <i class="fa fa-chevron-right"></i>
+                    </li>
+                    <li>
+                        <a asp-controller="AdminHome" asp-action="Index">
+                            <i class="fa fa-tachometer-alt me-1"></i> Admin Home
+                        </a>
+                    </li>
+                    <li class="breadcrumb-separator">
+                        <i class="fa fa-chevron-right"></i>
+                    </li>
+                    <li class="active-item">
+                        Reviews
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card-modern card-total">
+            <div>
+                <div class="stat-label-modern">Total Reviews</div>
+                <div class="stat-number-modern">@Model.TotalReviews</div>
+            </div>
+            <div class="icon-box-modern icon-box-total">
+                <i class="fa fa-comments"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card-modern card-pending">
+            <div>
+                <div class="stat-label-modern">Pending Approval</div>
+                <div class="stat-number-modern" style="color: #d97706;">@Model.PendingReviews</div>
+            </div>
+            <div class="icon-box-modern icon-box-pending">
+                <i class="fa fa-clock"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card-modern card-rating">
+            <div>
+                <div class="stat-label-modern">Average Rating</div>
+                <div class="stat-number-modern" style="color: #059669;">@Model.AverageRating <span style="font-size: 1.1rem;">/ 5</span></div>
+            </div>
+            <div class="icon-box-modern icon-box-rating">
+                <i class="fa fa-star"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="dashboard-card p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h3 class="fw-bold mb-1" style="color: #0f172a;">Customer Reviews</h3>
+                    <p class="text-muted mb-0 small">Approve or remove reviews submitted by customers.</p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table id="zero_config" class="table table-modern align-middle">
+                    <thead>
+                        <tr>
+                            <th class="text-center" style="width: 110px;">Status</th>
+                            <th>Customer</th>
+                            <th>Rating</th>
+                            <th>Comment</th>
+                            <th>Date</th>
+                            <th class="text-center" style="width: 120px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Reviews)
+                        {
+                            <tr>
+                                <td class="text-center">
+                                    @if (item.IsApproved)
+                                    {
+                                        <span class="pill-badge pill-approved">
+                                            <i class="fa fa-check-circle"></i> Approved
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="pill-badge pill-pending">
+                                            <i class="fa fa-hourglass-half"></i> Pending
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-dark">@item.CustomerName</span>
+                                    @if (item.UserId != null)
+                                    {
+                                        <span class="badge bg-light text-secondary border ms-1" style="font-size: 0.68rem;">Registered</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-1">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <i class="fa fa-star @(i <= item.Rating ? "star-filled" : "star-empty")" style="font-size: 0.85rem;"></i>
+                                        }
+                                        <span class="ms-1 fw-bold text-muted small">(@item.Rating)</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-dark text-truncate d-inline-block" style="max-width: 320px;" title="@item.Comment">
+                                        @item.Comment
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="text-muted small">
+                                        @item.ReviewDate.ToString("MMM dd, yyyy")
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="action-btn action-btn-view" title="View Details">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+
+                                        <form asp-action="ToggleApproval" asp-route-id="@item.Id" method="post" class="d-inline m-0">
+                                            @Html.AntiForgeryToken()
+                                            @if (item.IsApproved)
+                                            {
+                                                <button type="submit" class="action-btn action-btn-unapprove" title="Unapprove / Hide">
+                                                    <i class="fa fa-ban"></i>
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button type="submit" class="action-btn action-btn-approve" title="Approve">
+                                                    <i class="fa fa-check"></i>
+                                                </button>
+                                            }
+                                        </form>
+
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="action-btn action-btn-delete" title="Delete Review">
+                                            <i class="fa fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

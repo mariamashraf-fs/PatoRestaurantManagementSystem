@@ -1,0 +1,147 @@
+﻿@{
+    Layout = "_AdminLayout";
+}
+
+@model MenuItem
+
+@section BreadCrumb {
+    <div class="row mb-4 px-3 mt-3">
+        <div class="col-12">
+            <div class="page-breadcrumb-custom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="breadcrumb-title d-flex align-items-center gap-2">
+                    <i class="fa fa-plus-circle" style="color: #3b82f6; font-size: 1.15rem;"></i>
+                    <span>Add Menu Item</span>
+                </div>
+
+                <nav aria-label="breadcrumb">
+                    <ul class="custom-breadcrumb">
+                        <li>
+                            <a asp-controller="Home" asp-action="Index">
+                                <i class="fa fa-globe me-1"></i> Website Home
+                            </a>
+                        </li>
+                        <li class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></li>
+                        <li>
+                            <a asp-controller="AdminHome" asp-action="Index">Admin Home</a>
+                        </li>
+                        <li class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></li>
+                        <li>
+                            <a asp-controller="AdminMenu" asp-action="Index">All Menu Items</a>
+                        </li>
+                        <li class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></li>
+                        <li class="active-item">Add Item</li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+            <div class="dashboard-card">
+
+                <div class="card-header-modern">
+                    <h5 class="fw-bold mb-0 text-dark">
+                        <i class="fas fa-utensils me-2 text-muted"></i> Menu Item Details
+                    </h5>
+                    <p class="text-muted small mb-0 mt-1">Fill in the information below to add a new dish to your menu.</p>
+                </div>
+
+                <form asp-action="Create" method="post" class="form-horizontal" enctype="multipart/form-data">
+                    <div class="card-body-modern">
+
+                        <!-- Name -->
+                        <div class="form-group row mb-4 align-items-center">
+                            <label asp-for="Name" class="col-sm-3 text-start text-sm-end form-label-custom mb-2 mb-sm-0"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="Name" class="form-control custom-form-control" placeholder="e.g. Grilled Salmon" />
+                                <span asp-validation-for="Name" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group row mb-4">
+                            <label asp-for="Description" class="col-sm-3 text-start text-sm-end form-label-custom pt-2 mb-2 mb-sm-0"></label>
+                            <div class="col-sm-9">
+                                <textarea asp-for="Description" class="form-control custom-form-control" rows="4" placeholder="Briefly describe the ingredients and preparation..."></textarea>
+                                <span asp-validation-for="Description" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="form-group row mb-4 align-items-center">
+                            <label asp-for="Price" class="col-sm-3 text-start text-sm-end form-label-custom mb-2 mb-sm-0"></label>
+                            <div class="col-sm-9">
+                                <div class="input-group">
+                                    <input asp-for="Price" type="number" step="0.01" class="form-control custom-form-control custom-form-control-left" placeholder="0.00" />
+                                    <span class="input-group-text input-group-text-custom">EGP</span>
+                                </div>
+                                <span asp-validation-for="Price" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Image URL -->
+                        <div class="form-group row mb-4 align-items-center">
+                            <label asp-for="ImageUrl" class="col-sm-3 text-start text-sm-end form-label-custom mb-2 mb-sm-0">Image</label>
+                            <div class="col-sm-9">
+                                <input type="file" name="imageFile" class="form-control custom-form-control" accept="image/*" />
+                                <div class="text-muted small mt-2"><i class="fa fa-info-circle me-1"></i> Recommended size: 800x600px (JPG, PNG).</div>
+                                <span asp-validation-for="ImageUrl" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="form-group row mb-4 align-items-center">
+                            <label asp-for="CategoryId" class="col-sm-3 text-start text-sm-end form-label-custom mb-2 mb-sm-0">Category</label>
+                            <div class="col-sm-9">
+                                <select asp-for="CategoryId" class="form-select custom-form-control" asp-items="ViewBag.Categories">
+                                    <option value="">-- Select Category --</option>
+                                </select>
+                                <span asp-validation-for="CategoryId" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" style="border-color: #edf2f7;" />
+
+                        <!-- Toggles: Available & Special -->
+                        <div class="row">
+                            <div class="col-sm-9 offset-sm-3">
+                                <div class="d-flex flex-wrap gap-4">
+                                    <!-- Available -->
+                                    <div class="form-check form-switch custom-switch d-flex align-items-center">
+                                        <input asp-for="IsAvailable" class="form-check-input" type="checkbox" id="isAvailableSwitch" checked />
+                                        <label class="form-check-label" for="isAvailableSwitch">Available</label>
+                                    </div>
+
+                                    <!-- Special -->
+                                    <div class="form-check form-switch custom-switch d-flex align-items-center">
+                                        <input asp-for="IsSpecial" class="form-check-input" type="checkbox" id="isSpecialSwitch" />
+                                        <label class="form-check-label" for="isSpecialSwitch">
+                                            <i class="fa fa-star text-warning me-1"></i> Mark as Special
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="footer-actions d-flex justify-content-end gap-2">
+                        <a asp-action="Index" class="btn-custom-secondary">Cancel</a>
+                        <button type="submit" class="btn-custom-primary d-inline-flex align-items-center gap-2">
+                            <i class="fas fa-plus"></i> Create Menu Item
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

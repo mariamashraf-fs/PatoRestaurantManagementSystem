@@ -1,0 +1,122 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit Blog";
+}
+
+@model PatoRestuarant.Models.Blog
+
+@section BreadCrumb {
+    <div class="row mb-4 px-3 mt-3">
+        <div class="col-12">
+            <div class="page-breadcrumb-custom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="breadcrumb-title d-flex align-items-center gap-2">
+                    <i class="fa fa-newspaper-o" style="color: #3b82f6; font-size: 1.15rem;"></i>
+                    <span>Blog Dashboard</span>
+                </div>
+
+                <nav aria-label="breadcrumb">
+                    <ul class="custom-breadcrumb">
+                        <li><a asp-controller="Home" asp-action="Index"><i class="fa fa-globe me-1"></i> Website Home</a></li>
+                        <li class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></li>
+                        <li><a asp-controller="AdminHome" asp-action="Index">Admin Home</a></li>
+                        <li class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></li>
+                        <li><a asp-controller="AdminBlog" asp-action="Index">All Blogs</a></li>
+                        <li class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></li>
+                        <li class="active-item">Edit Blog</li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+            <div class="dashboard-card">
+
+                <div class="card-header-modern">
+                    <h5 class="fw-bold mb-0 text-dark">
+                        <i class="fas fa-pencil-alt me-2 text-muted"></i> Blog Edit Info
+                    </h5>
+                    <p class="text-muted small mb-0 mt-1">Update the article details and content.</p>
+                </div>
+
+                <form asp-action="Edit" method="post" class="form-horizontal" enctype="multipart/form-data">
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="ImageUrl" />
+                    <div class="card-body-modern">
+
+                        <!-- Blog Title -->
+                        <div class="form-group row mb-4 align-items-center">
+                            <label asp-for="Title" class="col-sm-3 text-start text-sm-end form-label-custom mb-2 mb-sm-0">Title</label>
+                            <div class="col-sm-9">
+                                <input asp-for="Title" class="form-control custom-form-control" placeholder="Enter Blog Title..." />
+                                <span asp-validation-for="Title" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Slug -->
+                        <div class="form-group row mb-4 align-items-center">
+                            <label asp-for="Slug" class="col-sm-3 text-start text-sm-end form-label-custom mb-2 mb-sm-0">Slug</label>
+                            <div class="col-sm-9">
+                                <input asp-for="Slug" class="form-control custom-form-control" placeholder="e.g. how-to-make-pizza" />
+                                <span asp-validation-for="Slug" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="form-group row mb-4">
+                            <label asp-for="Content" class="col-sm-3 text-start text-sm-end form-label-custom pt-2 mb-2 mb-sm-0">Content</label>
+                            <div class="col-sm-9">
+                                <textarea asp-for="Content" class="form-control custom-form-control" rows="8" placeholder="Write your blog content here..."></textarea>
+                                <span asp-validation-for="Content" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Image URL -->
+                        <div class="form-group row mb-4 align-items-center">
+                            <label asp-for="ImageUrl" class="col-sm-3 text-start text-sm-end form-label-custom mb-2 mb-sm-0">Image</label>
+                            <div class="col-sm-9">
+                                @if (!string.IsNullOrEmpty(Model?.ImageUrl))
+                                {
+                                    <div class="mb-2">
+                                        <img src="@Model.ImageUrl" alt="Current Image" class="img-thumbnail" style="max-height: 150px;" />
+                                    </div>
+                                }
+                                <input type="file" name="imageFile" class="form-control custom-form-control" accept="image/*" />
+                                <span asp-validation-for="ImageUrl" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" style="border-color: #edf2f7;" />
+
+                        <!-- IsPublished -->
+                        <div class="row mb-2">
+                            <div class="col-sm-9 offset-sm-3">
+                                <div class="form-check form-switch custom-switch d-flex align-items-center">
+                                    <input asp-for="IsPublished" class="form-check-input" type="checkbox" id="isPublishedSwitch" />
+                                    <label asp-for="IsPublished" class="form-check-label" for="isPublishedSwitch">Publish Immediately</label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="footer-actions d-flex justify-content-end gap-2">
+                        <a asp-controller="AdminBlog" asp-action="Index" class="btn-custom-secondary">Cancel</a>
+                        <button type="submit" class="btn-custom-primary d-inline-flex align-items-center gap-2">
+                            <i class="fas fa-paper-plane"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

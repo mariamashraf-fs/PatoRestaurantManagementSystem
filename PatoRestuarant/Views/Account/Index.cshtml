@@ -1,0 +1,351 @@
+﻿@model PatoRestuarant.ViewModels.UserProfileViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="profile-cover"></div>
+
+<div class="container profile-content-wrapper">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm mb-5" style="border-radius: 15px; border: none; background: #d1fae5; color: #065f46; margin-bottom: 55px !important;" role="alert">
+            <i class="fa fa-check-circle me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm mb-5" style="border-radius: 15px; border: none; background: #fee2e2; color: #991b1b; margin-bottom: 55px !important;" role="alert">
+            <i class="fa fa-exclamation-triangle me-2"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row g-4">
+
+        <div class="col-xl-4 col-lg-5">
+            <div class="premium-card text-center">
+
+                <div class="avatar-wrapper">
+                    <i class="fa fa-user"></i>
+                </div>
+                <h1 class="user-name">@Model.FullName</h1>
+                <div class="user-role-badge">@Model.Role</div>
+
+                <ul class="contact-list text-start">
+                    <li>
+                        <div class="contact-icon"><i class="fa fa-envelope"></i></div>
+                        <span class="contact-text">@Model.Email</span>
+                    </li>
+                    <li>
+                        <div class="contact-icon"><i class="fa fa-phone"></i></div>
+                        <span class="contact-text">@(string.IsNullOrEmpty(Model.PhoneNumber) ? "No phone added" : Model.PhoneNumber)</span>
+                    </li>
+                </ul>
+
+                <div class="action-buttons mt-4">
+                    <a asp-action="UpdateProfile" class="action-btn btn-dark-pato">
+                        <i class="fa fa-user-edit me-3"></i> Edit Profile
+                    </a>
+                    <a asp-action="ChangePassword" class="action-btn btn-light-pato">
+                        <i class="fa fa-lock me-3"></i> Security
+                    </a>
+
+                    <hr class="my-4" style="border-color: #f0f0f0;">
+
+                    <form asp-action="Logout" method="post" class="m-0">
+                        <button type="submit" class="action-btn btn-light-pato text-start w-100">
+                            <i class="fa fa-sign-out-alt me-3"></i> Logout
+                        </button>
+                    </form>
+
+                    @if (!User.IsInRole("Admin"))
+                    {
+                        <form asp-action="DeleteAccount" method="post" class="m-0 mt-2" onsubmit="return confirm('Are you sure you want to delete your account?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="action-btn btn-danger-pato text-start w-100">
+                                <i class="fa fa-trash me-3"></i> Delete Account
+                            </button>
+                        </form>
+                    }
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-xl-8 col-lg-7">
+
+            <!-- Quick Stats Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa fa-calendar-check"></i></div>
+                        <div class="stat-number">@(Model.CurrentReservations?.Count() ?? 0)</div>
+                        <div class="stat-label">Active Bookings</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa fa-star text-warning"></i></div>
+                        <div class="stat-number">@(Model.MyReviews?.Count() ?? 0)</div>
+                        <div class="stat-label">Total Reviews</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa fa-envelope-open-text text-primary"></i></div>
+                        <div class="stat-number">@(Model.MyMessages?.Count() ?? 0)</div>
+                        <div class="stat-label">Messages</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Reservations -->
+            <div class="premium-card">
+                <h3 class="section-title">
+                    <i class="fa fa-concierge-bell text-danger"></i> Upcoming Reservations
+                </h3>
+
+                @if (Model.CurrentReservations != null && Model.CurrentReservations.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Guests</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var res in Model.CurrentReservations)
+                                {
+                                    <tr>
+                                        <td class="fw-bold">@res.ReservationDate.ToString("MMM dd, yyyy")</td>
+                                        <td>
+                                            <i class="fa fa-clock text-muted me-1"></i>
+                                            @(res.StartTime != TimeSpan.Zero ? DateTime.Today.Add(res.StartTime).ToString("hh:mm tt") : res.StartTime.ToString(@"hh\:mm"))
+                                        </td>
+                                        <td><strong>@res.GuestCount</strong> People</td>
+                                        <td>
+                                            @if (res.Status == PatoRestuarant.Models.ReservationStatus.Confirmed)
+                                            {
+                                                <span class="status-badge status-confirmed">Confirmed</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="status-badge status-pending">Pending</span>
+                                            }
+                                        </td>
+                                        <td class="text-end">
+                                            <a asp-action="EditReservation" asp-route-id="@res.Id" class="table-action-btn btn-edit" title="Edit">
+                                                <i class="fa fa-edit"></i>
+                                            </a>
+                                            <form asp-action="CancelReservation" asp-route-id="@res.Id" method="post" class="d-inline" onsubmit="return confirm('Cancel this reservation?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-danger-pato rounded-pill px-3 fw-bold">Cancel</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                        <p class="text-muted mb-0">No upcoming reservations. <a asp-controller="Home" asp-action="Index" asp-fragment="booking" class="text-danger fw-bold text-decoration-none">Book a table now!</a></p>
+                    </div>
+                }
+            </div>
+
+            <!-- Past Reservations -->
+            <div class="premium-card">
+                <h3 class="section-title">
+                    <i class="fa fa-history text-muted"></i> Past Visits
+                </h3>
+
+                @if (Model.ReservationHistory != null && Model.ReservationHistory.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Guests</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var hist in Model.ReservationHistory.Take(5))
+                                {
+                                    <tr>
+                                        <td class="fw-bold">@hist.ReservationDate.ToString("MMM dd, yyyy")</td>
+                                        <td>@hist.GuestCount People</td>
+                                        <td>
+                                            @if (hist.Status == PatoRestuarant.Models.ReservationStatus.Completed)
+                                            {
+                                                <span class="status-badge status-completed">Completed</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="status-badge status-cancelled">Cancelled</span>
+                                            }
+                                        </td>
+                                        <td class="text-end">
+                                            <form asp-action="Reorder" asp-route-id="@hist.Id" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-dark-pato rounded-pill px-3 fw-bold">Re-book</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                        <p class="text-muted mb-0">No past visits recorded.</p>
+                    </div>
+                }
+            </div>
+
+            <!-- My Reviews Section -->
+            <div id="my-reviews" class="premium-card">
+                <h3 class="section-title">
+                    <i class="fa fa-star text-warning"></i> My Reviews
+                </h3>
+
+                @if (Model.MyReviews != null && Model.MyReviews.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>Rating</th>
+                                    <th>Comment</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var rev in Model.MyReviews)
+                                {
+                                    <tr>
+                                        <td>
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                <i class="fa fa-star @(i <= rev.Rating ? "text-warning" : "text-light")"></i>
+                                            }
+                                        </td>
+                                        <td class="text-truncate" style="max-width: 250px;" title="@rev.Comment">@rev.Comment</td>
+                                        <td>
+                                            @if (rev.IsApproved)
+                                            {
+                                                <span class="status-badge status-confirmed">Approved</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="status-badge status-pending">Pending</span>
+                                            }
+                                        </td>
+                                        <td class="text-end text-nowrap">
+                                            <a asp-action="EditReview" asp-route-id="@rev.Id" class="table-action-btn btn-edit" title="Edit">
+                                                <i class="fa fa-edit"></i>
+                                            </a>
+                                            <form asp-action="DeleteReview" asp-route-id="@rev.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this review?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="table-action-btn btn-delete" title="Delete">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                        <p class="text-muted mb-0">You haven't written any reviews yet.</p>
+                    </div>
+                }
+            </div>
+
+            <!-- My Messages Section -->
+            <div id="my-messages" class="premium-card mb-0">
+                <h3 class="section-title">
+                    <i class="fa fa-envelope-open-text text-primary"></i> My Messages
+                </h3>
+
+                @if (Model.MyMessages != null && Model.MyMessages.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var msg in Model.MyMessages)
+                                {
+                                    <tr>
+                                        <td class="fw-bold text-dark text-truncate" style="max-width: 150px;" title="@msg.Subject">@msg.Subject</td>
+                                        <td>@msg.SentAt.ToString("MMM dd, yyyy")</td>
+                                        <td>
+                                            @if (msg.IsReplied)
+                                            {
+                                                <span class="status-badge status-confirmed">Replied</span>
+                                            }
+                                            else if (msg.IsRead)
+                                            {
+                                                <span class="status-badge status-completed">Read</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="status-badge status-pending">Pending</span>
+                                            }
+                                        </td>
+                                        <td class="text-end text-nowrap">
+                                            <a asp-action="EditMessage" asp-route-id="@msg.Id" class="table-action-btn btn-edit" title="Edit">
+                                                <i class="fa fa-edit"></i>
+                                            </a>
+                                            <form asp-action="DeleteMessage" asp-route-id="@msg.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this message?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="table-action-btn btn-delete" title="Delete">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                        <p class="text-muted mb-0">You haven't sent any messages yet.</p>
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,205 @@
+﻿@{
+    Layout = "_AdminLayout";
+}
+
+@model List<PatoRestuarant.Models.Category>
+
+@{
+    var totalCategories = Model.Count();
+    var categoriesWithItems = Model.Count(c => c.MenuItems != null && c.MenuItems.Any());
+    var emptyCategories = Model.Count(c => c.MenuItems == null || !c.MenuItems.Any());
+}
+
+@section BreadCrumb {
+    <div class="row px-3 mt-3">
+        <div class="col-12">
+            <div class="page-breadcrumb-custom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="breadcrumb-title d-flex align-items-center gap-2">
+                    <i class="fa fa-list" style="color: #3b82f6; font-size: 1.15rem;"></i>
+                    <span>Category Dashboard</span>
+                </div>
+
+                <nav aria-label="breadcrumb">
+                    <ul class="custom-breadcrumb">
+                        <li>
+                            <a asp-controller="Home" asp-action="Index">
+                                <i class="fa fa-globe me-1"></i> Website Home
+                            </a>
+                        </li>
+                        <li class="breadcrumb-separator">
+                            <i class="fa fa-chevron-right"></i>
+                        </li>
+                        <li>
+                            <a asp-controller="AdminHome" asp-action="Index">
+                                <i class="fa fa-tachometer-alt me-1"></i> Admin Home
+                            </a>
+                        </li>
+                        <li class="breadcrumb-separator">
+                            <i class="fa fa-chevron-right"></i>
+                        </li>
+                        <li class="active-item">
+                            Categories
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="container-fluid">
+
+    <!-- Statistics -->
+    <div class="row g-3 mb-4">
+        <!-- Total Categories -->
+        <div class="col-md-4">
+            <div class="stat-card-modern card-total">
+                <div>
+                    <div class="stat-label-modern">Total Categories</div>
+                    <div class="stat-number-modern">@totalCategories</div>
+                </div>
+                <div class="icon-box-modern icon-box-total">
+                    <i class="mdi mdi-food"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories With Items -->
+        <div class="col-md-4">
+            <div class="stat-card-modern card-rating">
+                <div>
+                    <div class="stat-label-modern">Categories With Items</div>
+                    <div class="stat-number-modern" style="color: #059669;">@categoriesWithItems</div>
+                </div>
+                <div class="icon-box-modern icon-box-rating">
+                    <i class="mdi mdi-check-circle"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty Categories -->
+        <div class="col-md-4">
+            <div class="stat-card-modern card-pending">
+                <div>
+                    <div class="stat-label-modern">Empty Categories</div>
+                    <div class="stat-number-modern" style="color: #d97706;">@emptyCategories</div>
+                </div>
+                <div class="icon-box-modern icon-box-pending">
+                    <i class="mdi mdi-alert-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="dashboard-card p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                    <div>
+                        <h3 class="fw-bold mb-1" style="color: #0f172a;">Manage Categories</h3>
+                        <p class="text-muted mb-0 small">Add, edit, or remove categories for the restaurant menu.</p>
+                    </div>
+                    <a asp-action="Create" class="btn btn-primary d-inline-flex align-items-center gap-2" style="border-radius: 10px; font-weight: 600; padding: 10px 20px;">
+                        <i class="fas fa-plus"></i> Add New Category
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="zero_config" class="table table-modern align-middle text-center">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th class="text-start">Description</th>
+                                <th>Display Order</th>
+                                <th>Menu Items</th>
+                                <th class="text-center" style="width: 140px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var category in Model)
+                                {
+                                    <tr>
+                                        <!-- Name -->
+                                        <td>
+                                            <span class="fw-bold text-dark">@category.Name</span>
+                                        </td>
+
+                                        <!-- Description -->
+                                        <td class="text-start">
+                                            @if (!string.IsNullOrEmpty(category.Description))
+                                            {
+                                                <span class="text-muted text-truncate d-inline-block" style="max-width: 250px;" title="@category.Description">
+                                                    @(category.Description.Length > 50 ? category.Description.Substring(0, 50) + "..." : category.Description)
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">—</span>
+                                            }
+                                        </td>
+
+                                        <!-- Display Order -->
+                                        <td>
+                                            <span class="badge bg-light text-secondary border">#@category.DisplayOrder</span>
+                                        </td>
+
+                                        <!-- Menu Items -->
+                                        <td>
+                                            @if (category.MenuItems != null && category.MenuItems.Any())
+                                            {
+                                                <span class="pill-badge pill-approved">
+                                                    @category.MenuItems.Count Items
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="pill-badge pill-pending" style="background-color: #f1f5f9; color: #64748b;">
+                                                    No Items
+                                                </span>
+                                            }
+                                        </td>
+
+                                        <!-- Actions -->
+                                        <td class="text-center">
+                                            <div class="d-flex justify-content-center gap-2">
+                                                <!-- Details Button -->
+                                                <a asp-action="Details" asp-route-id="@category.Id" class="action-btn action-btn-view" title="Details">
+                                                    <i class="fa fa-eye"></i>
+                                                </a>
+
+                                                <!-- Edit Button -->
+                                                <a asp-action="Edit" asp-route-id="@category.Id" class="action-btn action-btn-edit" title="Edit">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
+
+                                                <!-- Delete Button -->
+                                                <a asp-action="Delete" asp-route-id="@category.Id" class="action-btn action-btn-delete" title="Delete">
+                                                    <i class="fa fa-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center py-5">
+                                        <i class="fas fa-list fa-2x text-muted mb-3 d-block"></i>
+                                        <span class="text-muted fw-bold">No categories found.</span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

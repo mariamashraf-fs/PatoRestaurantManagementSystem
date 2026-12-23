@@ -1,0 +1,98 @@
+﻿@model PatoRestuarant.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="solid-page-header flex-c-m p-t-110 p-l-15 p-r-15"></section>
+
+<section class="login-section bg1-pattern">
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <div class="col-xl-10 col-lg-11">
+                <div class="login-card row g-0">
+
+                    <div class="col-lg-6 login-image-side d-none d-lg-block">
+                        <div class="login-image-overlay">
+                            <h2 class="login-image-title">Pato Place</h2>
+                            <p class="login-image-text">
+                                Experience the best dining atmosphere. Sign in to reserve your table, explore our premium menu, and manage your orders seamlessly.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 login-form-side">
+
+                        <div class="text-center text-lg-start">
+                            <h3 class="login-title">Welcome Back</h3>
+                            <p class="login-subtitle">Please enter your details to sign in.</p>
+                        </div>
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 small border-0 py-2"></div>
+
+                        <form asp-action="Login" method="post">
+                            @Html.AntiForgeryToken()
+
+                            <div class="mb-4">
+                                <label asp-for="Email" class="form-label">Email Address</label>
+                                <input asp-for="Email" class="form-control custom-input" placeholder="e.g. john@example.com" />
+                                <span asp-validation-for="Email" class="text-danger small mt-1 d-block fw-semibold"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label asp-for="Password" class="form-label mb-0">Password</label>
+                                </div>
+
+                                <div class="input-group">
+                                    <input asp-for="Password" type="password" id="passwordInput" class="form-control custom-input" placeholder="Enter your password" />
+                                    <button type="button" class="btn btn-eye" onclick="togglePasswordVisibility()">
+                                        <i class="fa fa-eye" id="eyeIcon"></i>
+                                    </button>
+                                </div>
+                                <span asp-validation-for="Password" class="text-danger small mt-1 d-block fw-semibold"></span>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-login">
+                                    Sign In <i class="fa-solid fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <span class="text-muted">Don't have an account? </span>
+                                <a asp-action="Register" class="register-link">Create Account</a>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById("passwordInput");
+            const eyeIcon = document.getElementById("eyeIcon");
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                eyeIcon.classList.remove("fa-eye");
+                eyeIcon.classList.add("fa-eye-slash");
+                eyeIcon.style.color = "#d61c22";
+            } else {
+                passwordInput.type = "password";
+                eyeIcon.classList.remove("fa-eye-slash");
+                eyeIcon.classList.add("fa-eye");
+                eyeIcon.style.color = "";
+            }
+        }
+    </script>
+}

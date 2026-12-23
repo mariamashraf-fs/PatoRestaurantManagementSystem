@@ -1,0 +1,161 @@
+﻿@model PatoRestuarant.Models.ViewModels.MessagesDashboardViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Customer Messages";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="page-breadcrumb-custom d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="breadcrumb-title d-flex align-items-center gap-2">
+                <i class="fa fa-envelope-open-text" style="color: #d61c22; font-size: 1.15rem;"></i>
+                <span>Messages Dashboard</span>
+            </div>
+
+            <nav aria-label="breadcrumb">
+                <ul class="custom-breadcrumb">
+                    <li>
+                        <a asp-controller="Home" asp-action="Index">
+                            <i class="fa fa-globe me-1"></i> Website Home
+                        </a>
+                    </li>
+                    <li class="breadcrumb-separator">
+                        <i class="fa fa-chevron-right"></i>
+                    </li>
+                    <li>
+                        <a asp-controller="AdminHome" asp-action="Index">
+                            <i class="fa fa-tachometer-alt me-1"></i> Admin Home
+                        </a>
+                    </li>
+                    <li class="breadcrumb-separator">
+                        <i class="fa fa-chevron-right"></i>
+                    </li>
+                    <li class="active-item">
+                        Messages
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card-modern card-total">
+            <div>
+                <div class="stat-label-modern">Total Messages</div>
+                <div class="stat-number-modern">@Model.TotalMessages</div>
+            </div>
+            <div class="icon-box-modern icon-box-total">
+                <i class="fa fa-inbox"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card-modern card-new">
+            <div>
+                <div class="stat-label-modern">Pending Messages</div>
+                <div class="stat-number-modern" style="color: #d61c22;">@Model.PendingMessages</div>
+            </div>
+            <div class="icon-box-modern icon-box-new">
+                <i class="fa fa-envelope"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card-modern card-today">
+            <div>
+                <div class="stat-label-modern">Replied Messages</div>
+                <div class="stat-number-modern" style="color: #0284c7;">@Model.RepliedMessages</div>
+            </div>
+            <div class="icon-box-modern icon-box-today">
+                <i class="fa fa-reply"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="dashboard-card p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h3 class="fw-bold mb-1" style="color: #0f172a;">Customer Messages</h3>
+                    <p class="text-muted mb-0 small">Manage customer inquiries and feedback received from the contact form.</p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table id="zero_config" class="table table-modern align-middle">
+                    <thead>
+                        <tr>
+                            <th class="text-center" style="width: 100px;">Status</th>
+                            <th>Sender</th>
+                            <th>Email</th>
+                            <th>Subject</th>
+                            <th>Received At</th>
+                            <th class="text-center" style="width: 110px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Messages)
+                        {
+                            <tr class="@(!item.IsRead && !item.IsReplied ? "row-unread" : "")">
+                                <td class="text-center">
+                                    @if (item.IsReplied)
+                                    {
+                                        <span class="pill-badge pill-replied">
+                                            <i class="fa fa-reply"></i> Replied
+                                        </span>
+                                    }
+                                    else if (item.IsRead)
+                                    {
+                                        <span class="pill-badge pill-read">
+                                            <i class="fa fa-envelope-open"></i> Read
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="pill-badge pill-unread">
+                                            <i class="fa fa-envelope"></i> New
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    <span>@item.SenderName</span>
+                                </td>
+                                <td>
+                                    <a href="mailto:@item.SenderEmail" class="text-muted text-decoration-none">@item.SenderEmail</a>
+                                </td>
+                                <td>
+                                    <span class="text-dark text-truncate d-inline-block" style="max-width: 260px;">
+                                        @item.Subject
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="text-muted small">
+                                        @item.SentAt.ToString("MMM dd, yyyy - hh:mm tt")
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="action-btn action-btn-view" title="View Details">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="action-btn action-btn-delete" title="Delete Message">
+                                            <i class="fa fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

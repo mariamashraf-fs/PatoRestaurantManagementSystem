@@ -1,0 +1,225 @@
+﻿@{
+    Layout = "_AdminLayout";
+}
+
+@model List<PatoRestuarant.Models.MenuItem>
+
+@{
+    var totalItems = Model.Count();
+    var availableItems = Model.Count(i => i.IsAvailable);
+    var specialItems = Model.Count(i => i.IsSpecial);
+}
+
+@section BreadCrumb {
+    <div class="row px-3 mt-3">
+        <div class="col-12">
+            <div class="page-breadcrumb-custom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="breadcrumb-title d-flex align-items-center gap-2">
+                    <i class="fa fa-utensils" style="color: #3b82f6; font-size: 1.15rem;"></i>
+                    <span>Menu Dashboard</span>
+                </div>
+
+                <nav aria-label="breadcrumb">
+                    <ul class="custom-breadcrumb">
+                        <li>
+                            <a asp-controller="Home" asp-action="Index">
+                                <i class="fa fa-globe me-1"></i> Website Home
+                            </a>
+                        </li>
+                        <li class="breadcrumb-separator">
+                            <i class="fa fa-chevron-right"></i>
+                        </li>
+                        <li>
+                            <a asp-controller="AdminHome" asp-action="Index">
+                                <i class="fa fa-tachometer-alt me-1"></i> Admin Home
+                            </a>
+                        </li>
+                        <li class="breadcrumb-separator">
+                            <i class="fa fa-chevron-right"></i>
+                        </li>
+                        <li class="active-item">
+                            Menu
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="container-fluid">
+
+    <!-- Statistics -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card-modern card-total">
+                <div>
+                    <div class="stat-label-modern">Total Menu Items</div>
+                    <div class="stat-number-modern">@totalItems</div>
+                </div>
+                <div class="icon-box-modern icon-box-total">
+                    <i class="mdi mdi-food"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card-modern card-rating">
+                <div>
+                    <div class="stat-label-modern">Available Items</div>
+                    <div class="stat-number-modern" style="color: #059669;">@availableItems</div>
+                </div>
+                <div class="icon-box-modern icon-box-rating">
+                    <i class="mdi mdi-check-circle"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card-modern card-pending">
+                <div>
+                    <div class="stat-label-modern">Special Items</div>
+                    <div class="stat-number-modern" style="color: #d97706;">@specialItems</div>
+                </div>
+                <div class="icon-box-modern icon-box-pending">
+                    <i class="mdi mdi-star"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Items Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="dashboard-card p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                    <div>
+                        <h3 class="fw-bold mb-1" style="color: #0f172a;">Manage Menu Items</h3>
+                        <p class="text-muted mb-0 small">Add, edit, or remove menu items for the restaurant.</p>
+                    </div>
+                    <a asp-controller="AdminMenu" asp-action="Create" class="btn btn-primary d-inline-flex align-items-center gap-2" style="border-radius: 10px; font-weight: 600; padding: 10px 20px;">
+                        <i class="fas fa-plus me-1"></i> Add New Menu Item
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="zero_config" class="table table-modern align-middle text-center">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th class="text-start">Description</th>
+                                <th>Price</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th class="text-center" style="width: 140px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <!-- Image -->
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                            {
+                                                <img src="@Url.Content(item.ImageUrl)" width="55" height="55" class="rounded shadow-sm" style="object-fit: cover;" alt="@item.Name" />
+                                            }
+                                            else
+                                            {
+                                                <div class="bg-light rounded d-flex align-items-center justify-content-center border mx-auto" style="width: 55px; height: 55px;">
+                                                    <i class="fas fa-utensils text-muted"></i>
+                                                </div>
+                                            }
+                                        </td>
+
+                                        <!-- Name -->
+                                        <td>
+                                            <strong>
+                                                @item.Name
+                                            </strong>
+                                            @if (item.IsSpecial)
+                                            {
+                                                <br />
+                                                <span class="pill-badge pill-pending mt-1" style="font-size: 0.65rem; padding: 2px 8px;">
+                                                    <i class="mdi mdi-star"></i> Special
+                                                </span>
+                                            }
+                                        </td>
+
+                                        <!-- Description -->
+                                        <td class="text-start">
+                                            <span class="text-muted text-truncate d-inline-block" style="max-width: 250px;" title="@item.Description">
+                                                @(item.Description.Length > 45 ? item.Description.Substring(0, 45) + "..." : item.Description)
+                                            </span>
+                                        </td>
+
+                                        <!-- Price -->
+                                        <td>
+                                            <span class="text-success fw-bold">@item.Price.ToString("0.00") EGP</span>
+                                        </td>
+
+                                        <!-- Category -->
+                                        <td>
+                                            <span class="badge bg-light text-secondary border">@(item.Category?.Name ?? "N/A")</span>
+                                        </td>
+
+                                        <!-- Status -->
+                                        <td>
+                                            @if (item.IsAvailable)
+                                            {
+                                                <span class="pill-badge pill-approved">
+                                                    <i class="fa fa-check-circle"></i> Available
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="pill-badge pill-danger">
+                                                    <i class="fa fa-times-circle"></i> Unavailable
+                                                </span>
+                                            }
+                                        </td>
+
+                                        <!-- Actions -->
+                                        <td class="text-center">
+                                            <div class="d-flex justify-content-center gap-2">
+                                                <!-- Details -->
+                                                <a asp-action="Details" asp-route-id="@item.Id" class="action-btn action-btn-view" title="View Details">
+                                                    <i class="fa fa-eye"></i>
+                                                </a>
+
+                                                <!-- Edit -->
+                                                <a asp-action="Edit" asp-route-id="@item.Id" class="action-btn action-btn-edit" title="Edit Item">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
+
+                                                <!-- Delete -->
+                                                <a asp-action="Delete" asp-route-id="@item.Id" class="action-btn action-btn-delete" title="Delete Item">
+                                                    <i class="fa fa-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="7" class="text-center py-5">
+                                        <i class="fas fa-utensils fa-2x text-muted mb-3 d-block"></i>
+                                        <span class="text-muted fw-bold">No menu items found.</span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

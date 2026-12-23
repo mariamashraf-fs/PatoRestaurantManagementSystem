@@ -1,0 +1,103 @@
+﻿@model PatoRestuarant.Models.MenuItem
+
+@section title {
+    @Model.Name - Details
+}
+
+<!-- Title Page -->
+<section class="bg-title-page flex-c-m p-t-160 p-b-80 p-l-15 p-r-15" style="background-image: url('/images/bg-title-page-01.jpg');">
+    <h2 class="tit6 t-center">
+        Dish Details
+    </h2>
+</section>
+
+<!-- Breadcrumbs -->
+<section>
+    <div class="bread-crumb bo5-b p-t-17 p-b-17">
+        <div class="container">
+            <a href="/" class="txt27">Home</a>
+            <span class="txt29 m-l-10 m-r-10">/</span>
+            <a asp-controller="Menu" asp-action="Index" class="txt27">Menu</a>
+            <span class="txt29 m-l-10 m-r-10">/</span>
+            <span class="txt29">@Model.Name</span>
+        </div>
+    </div>
+</section>
+
+<!-- Dish Details Content -->
+<section class="bg1-pattern p-b-50 p-t-50">
+    <div class="container">
+
+        <div class="dish-detail-wrapper">
+            <div class="row">
+
+                <!-- Image Column -->
+                <div class="col-lg-5">
+                    <div class="dish-img-box">
+                        <img src="@(!string.IsNullOrEmpty(Model.ImageUrl) ? Model.ImageUrl : "/images/placeholder-dish.jpg")" alt="@Model.Name" loading="lazy" decoding="async">
+                    </div>
+                </div>
+
+                <!-- Details Column -->
+                <div class="col-lg-7">
+                    <div class="dish-info-box">
+
+                        <!-- Title & Price -->
+                        <h1 class="dish-title">@Model.Name</h1>
+                        <div class="dish-price">$@Model.Price.ToString("0.00")</div>
+
+                        <!-- Badges -->
+                        <div class="badges-container">
+                            @if (Model.IsSpecial)
+                            {
+                                <span class="badge-pato badge-special">
+                                    <i class="fa-solid fa-star"></i> Chef's Special
+                                </span>
+                            }
+
+                            @if (Model.IsAvailable)
+                            {
+                                <span class="badge-pato badge-available">
+                                    <i class="fa-solid fa-check-circle"></i> Available
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge-pato badge-soldout">
+                                    <i class="fa-solid fa-times-circle"></i> Sold Out
+                                </span>
+                            }
+                        </div>
+
+                        <!-- Category -->
+                        <div class="dish-meta-divider">
+                            <div class="dish-category">
+                                <i class="fa-solid fa-utensils"></i>
+                                <span><strong style="color: #333;">Category:</strong> @(Model.Category?.Name ?? "General Menu")</span>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <p class="dish-desc">
+                            @Model.Description
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons-container">
+                            <a asp-controller="Menu" asp-action="Index" class="btn3 size13 txt11 trans-0-4 flex-c-m" style="border-radius: 30px; min-width: 200px;">
+                                <i class="fa-solid fa-arrow-left m-r-10"></i> Back to Menu
+                            </a>
+
+                            <a asp-controller="Reservation" asp-action="Index" class="btn-outline-pato size13 txt11 flex-c-m" style="min-width: 200px;">
+                                Book a Table
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>

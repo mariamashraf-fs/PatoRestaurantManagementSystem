@@ -1,0 +1,196 @@
+﻿@model ConfirmReservationViewModel
+
+@{
+    ViewData["Title"] = "Confirm Reservation";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid mt-5 pt-4 pb-5">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="text-dark mb-1 font-weight-bold">Confirm Reservation</h3>
+            <p class="text-muted mb-0">
+                Review reservation details and assign a table.
+            </p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-outline-dark">
+            <i class="mdi mdi-arrow-left"></i>
+            Back to Reservations
+        </a>
+    </div>
+
+    <div class="row">
+
+        <!-- Reservation Details -->
+        <div class="col-lg-4 mb-4">
+            <div class="card pato-card h-100">
+                <div class="card-header pato-card-header">
+                    <h5 class="mb-0">
+                        <i class="mdi mdi-calendar-account me-2"></i>
+                        Reservation Details
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <!-- Customer -->
+                    <div class="customer-section mb-4">
+                        <span class="section-label">CUSTOMER</span>
+
+                        <h4 class="text-dark mb-2 fw-bold">
+                            @Model.Reservation.CustomerName
+                        </h4>
+
+                        <div class="detail-item">
+                            <i class="mdi mdi-phone"></i>
+                            <span>@Model.Reservation.CustomerPhone</span>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(Model.Reservation.CustomerEmail))
+                        {
+                            <div class="detail-item">
+                                <i class="mdi mdi-email-outline"></i>
+                                <span>@Model.Reservation.CustomerEmail</span>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Reservation Information -->
+                    <div>
+                        <span class="section-label">RESERVATION</span>
+
+                        <div class="info-row">
+                            <span>Date</span>
+                            <strong>@Model.Reservation.ReservationDate.ToString("dd MMM yyyy")</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Time</span>
+                            <strong>@DateTime.Today.Add(Model.Reservation.StartTime).ToString("hh:mm tt")</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Guests</span>
+                            <strong>@Model.Reservation.GuestCount People</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Status</span>
+                            <span class="status-badge pending">@Model.Reservation.Status</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Selection -->
+        <div class="col-lg-8 mb-4">
+            <div class="card pato-card">
+                <div class="card-header pato-card-header">
+                    <h5 class="mb-1">
+                        <i class="mdi mdi-table-furniture me-2"></i>
+                        Assign Table
+                    </h5>
+
+                    <small class="text-muted">
+                        Choose a suitable table for
+                        <strong class="text-dark">@Model.Reservation.GuestCount</strong> guests
+                    </small>
+                </div>
+
+                <form asp-action="Confirm" method="post">
+                    <!-- Reservation Id -->
+                    <input type="hidden" asp-for="Reservation.Id" />
+
+                    <div class="card-body">
+                        @if (Model.Tables != null && Model.Tables.Any())
+                        {
+                            <div class="row g-3">
+                                @foreach (var table in Model.Tables)
+                                {
+                                    <div class="col-md-3 col-xl-3">
+                                        <label class="table-option">
+                                            <input type="radio"
+                                                   asp-for="selectedTable"
+                                                   value="@table.Id"
+                                                   class="table-radio" />
+
+                                            <div class="table-card">
+                                                <div class="table-icon">
+                                                    <i class="mdi mdi-table-furniture"></i>
+                                                </div>
+
+                                                <div class="table-number">
+                                                    Table @table.TableNumber
+                                                </div>
+
+                                                <div class="table-capacity">
+                                                    <i class="mdi mdi-account-group-outline"></i>
+                                                    @table.Capacity Seats
+                                                </div>
+
+                                                <div class="select-text">
+                                                    Select Table
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="no-tables">
+                                <div class="no-tables-icon">
+                                    <i class="mdi mdi-table-off"></i>
+                                </div>
+                                <h5>No Available Tables</h5>
+                                <p>
+                                    There are no available tables for this reservation.
+                                </p>
+                            </div>
+                        }
+                    </div>
+
+                    @if (Model.Tables != null && Model.Tables.Any())
+                    {
+                        <div class="card-footer pato-card-footer">
+                            <div class="selected-message">
+                                <i class="mdi mdi-information-outline"></i>
+                                Select a table to confirm this reservation.
+                            </div>
+
+                            <div class="action-buttons">
+                                <a asp-action="Index" class="btn btn-light border">Cancel</a>
+
+                                <button type="submit"
+                                        class="btn btn-pato"
+                                        id="confirmButton"
+                                        disabled>
+                                    <i class="mdi mdi-check-circle-outline me-1"></i>
+                                    Confirm Reservation
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const radios = document.querySelectorAll('.table-radio');
+        const confirmButton = document.getElementById('confirmButton');
+
+        radios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                confirmButton.disabled = false;
+            });
+        });
+    </script>
+}

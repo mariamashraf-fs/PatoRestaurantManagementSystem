@@ -1,0 +1,301 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<User> SignInManager
+@inject UserManager<User> UserManager
+
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="keywords" content="wrappixel, admin dashboard, html css dashboard, web dashboard, bootstrap 5 admin" />
+    <meta name="description" content="Matrix Admin Lite Free Version" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Admin Dashboard</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/icons/logo2.png" />
+    <link href="/AdminAssets/css/style.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/custom.css" asp-append-version="true" />
+    <link href="/AdminAssets/css/dataTables.bootstrap4.css" rel="stylesheet" />
+    <link href="/css/Reservation.css" rel="stylesheet" />
+    <link href="/css/Home.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div id="main-wrapper" data-layout="vertical" data-navbarbg="skin5" data-sidebartype="full"
+         data-sidebar-position="absolute" data-header-position="absolute" data-boxed-layout="full">
+
+        <header class="topbar" data-navbarbg="skin5">
+            <nav class="navbar top-navbar navbar-expand-md navbar-dark">
+                <div class="navbar-header" data-logobg="skin5" style="background: #000000 !important">
+
+                    <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                        <b class="logo-icon">
+                            <img src="/images/icons/logo.png" alt="IMG-LOGO" class="img-fluid" />
+                        </b>
+                    </a>
+
+                    <a class="nav-toggler waves-effect waves-light d-block d-md-none" href="javascript:void(0)">
+                        <i class="ti-menu ti-close"></i>
+                    </a>
+                </div>
+
+                <div class="navbar-collapse collapse" id="navbarSupportedContent" data-navbarbg="skin5" style="background: linear-gradient(to right, #000000 0%, #3a080a 30%, #d61c22 100%) !important;">
+
+                    <ul class="navbar-nav float-start me-auto">
+                        <li class="nav-item d-none d-lg-block">
+                            <a class="nav-link sidebartoggler waves-effect waves-light" href="javascript:void(0)"
+                               data-sidebartype="mini-sidebar"><i class="mdi mdi-menu font-24"></i></a>
+                        </li>
+                    </ul>
+
+                    <ul class="navbar-nav float-end">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-muted waves-effect waves-dark pro-pic" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="mdi mdi-account-circle" style="font-size: 35px; color: #fff;"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end user-dd animated" aria-labelledby="navbarDropdown">
+                                @if (SignInManager.IsSignedIn(User))
+                                {
+                                    <a class="dropdown-item" asp-controller="Account" asp-action="Index">
+                                        <i class="mdi mdi-account me-1 ms-1 text-primary"></i> My Profile
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                        <button type="submit" class="logout-btn-admin">
+                                            <i class="mdi mdi-power me-1 ms-1"></i> Logout
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <a class="dropdown-item" asp-controller="Account" asp-action="Login">
+                                        <i class="mdi mdi-login me-1 ms-1 text-success"></i> Login
+                                    </a>
+                                    <a class="dropdown-item" asp-controller="Account" asp-action="Register">
+                                        <i class="mdi mdi-account-plus me-1 ms-1 text-info"></i> Register
+                                    </a>
+                                }
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <aside class="left-sidebar" data-sidebarbg="skin5" style="background: #000000 !important">
+            <div class="scroll-sidebar">
+                <nav class="sidebar-nav">
+                    <ul id="sidebarnav" class="pt-4" style="background: #000000 !important">
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link waves-effect waves-dark sidebar-link" asp-controller="AdminHome" asp-action="Index" aria-expanded="false">
+                                <i class="mdi mdi-home"></i><span class="hide-menu">Home</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Menu</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a asp-controller="AdminMenu" asp-action="Index" class="sidebar-link">
+                                        <i class="mdi mdi-note-outline"></i><span class="hide-menu">Show Items</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a asp-controller="AdminMenu" asp-action="Create" class="sidebar-link">
+                                        <i class="mdi mdi-note-plus"></i><span class="hide-menu">Add Item</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-folder-multiple"></i><span class="hide-menu">Categories</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a asp-controller="AdminCategory" asp-action="Index" class="sidebar-link">
+                                        <i class="mdi mdi-note-outline"></i><span class="hide-menu">Show Categories</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a asp-controller="AdminCategory" asp-action="Create" class="sidebar-link">
+                                        <i class="mdi mdi-note-plus"></i><span class="hide-menu">Add Category</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link waves-effect waves-dark sidebar-link" asp-controller="AdminReservations" asp-action="Index" aria-expanded="false">
+                                <i class="mdi mdi-calendar-check"></i><span class="hide-menu">Reservations</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-view-grid"></i><span class="hide-menu">Tables</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a asp-controller="AdminTable" asp-action="Index" class="sidebar-link">
+                                        <i class="mdi mdi-note-outline"></i><span class="hide-menu">Show Tables</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a asp-controller="AdminTable" asp-action="Create" class="sidebar-link">
+                                        <i class="mdi mdi-note-plus"></i><span class="hide-menu">Add Table</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link waves-effect waves-dark sidebar-link" asp-controller="AdminMessage" asp-action="Index" aria-expanded="false">
+                                <i class="mdi mdi-message-text-outline"></i><span class="hide-menu">Messages</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link waves-effect waves-dark sidebar-link" asp-controller="AdminReview" asp-action="Index" aria-expanded="false">
+                                <i class="fa fa-star"></i>
+                                <span class="hide-menu">Reviews</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-newspaper"></i><span class="hide-menu">Blogs</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a asp-controller="AdminBlog" asp-action="Index" class="sidebar-link">
+                                        <i class="mdi mdi-note-outline"></i><span class="hide-menu">Show Blogs</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a asp-controller="AdminBlog" asp-action="Create" class="sidebar-link">
+                                        <i class="mdi mdi-note-plus"></i><span class="hide-menu">Add Blog</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-calendar"></i><span class="hide-menu">Events</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a asp-controller="AdminEvent" asp-action="Index" class="sidebar-link">
+                                        <i class="mdi mdi-note-outline"></i><span class="hide-menu">Show Events</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a asp-controller="AdminEvent" asp-action="Create" class="sidebar-link">
+                                        <i class="mdi mdi-note-plus"></i><span class="hide-menu">Add Event</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link waves-effect waves-dark sidebar-link" asp-controller="AdminUsers" asp-action="Index" aria-expanded="false">
+                                <i class="mdi mdi-account-multiple"></i><span class="hide-menu">Users</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link waves-effect waves-dark sidebar-link" asp-controller="AdminStaff" asp-action="Index" aria-expanded="false">
+                                <i class="fa fa-id-badge"></i><span class="hide-menu">Staff</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-account-settings"></i><span class="hide-menu">Account</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                @if (SignInManager.IsSignedIn(User))
+                                {
+                                    <li class="sidebar-item">
+                                        <a asp-controller="Account" asp-action="Index" class="sidebar-link">
+                                            <i class="mdi mdi-account"></i><span class="hide-menu">My Profile</span>
+                                        </a>
+                                    </li>
+                                    <li class="sidebar-item">
+                                        <form asp-controller="Account" asp-action="Logout" method="post" class="w-100">
+                                            <button type="submit" class="sidebar-link bg-transparent border-0 w-100 text-start text-danger">
+                                                <i class="mdi mdi-power text-danger"></i><span class="hide-menu">Logout</span>
+                                            </button>
+                                        </form>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li class="sidebar-item">
+                                        <a asp-controller="Account" asp-action="Login" class="sidebar-link">
+                                            <i class="mdi mdi-login"></i><span class="hide-menu">Login</span>
+                                        </a>
+                                    </li>
+                                    <li class="sidebar-item">
+                                        <a asp-controller="Account" asp-action="Register" class="sidebar-link">
+                                            <i class="mdi mdi-account-plus"></i><span class="hide-menu">Register</span>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="page-wrapper p-3">
+            @RenderSection("breadcrumb", false)
+
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                @RenderBody()
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="footer text-center py-3 text-muted">
+                <span>All Rights Reserved &copy; @DateTime.Now.Year <strong>Pato Restaurant</strong>.</span>
+                <span class="mx-2">|</span>
+                <a asp-controller="Home" asp-action="Index" class="text-decoration-none text-danger fw-semibold">
+                    <i class="fa fa-globe me-1"></i> Visit Live Website
+                </a>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="/AdminAssets/js/jquery.min.js"></script>
+    <script src="/AdminAssets/js/bootstrap.bundle.min.js"></script>
+    <script src="/AdminAssets/js/perfect-scrollbar.jquery.min.js"></script>
+    <script src="/AdminAssets/js/sparkline.js"></script>
+    <script src="/AdminAssets/js/waves.js"></script>
+    <script src="/AdminAssets/js/sidebarmenu.js"></script>
+    <script src="/AdminAssets/js/custom.min.js"></script>
+
+    <script src="/AdminAssets/js/datatables.min.js"></script>
+    <script>
+            $('#zero_config').DataTable();
+    </script>
+    @RenderSection("Scripts", required: false)
+</body>
+
+</html>

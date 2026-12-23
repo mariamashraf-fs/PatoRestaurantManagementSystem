@@ -1,0 +1,66 @@
+@model PatoRestuarant.Models.Review
+
+@{
+    ViewData["Title"] = "Edit My Review";
+}
+
+<section class="solid-page-header flex-c-m p-t-110 p-l-15 p-r-15"></section>
+
+<section class="edit-section bg1-pattern">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-6 col-lg-8">
+                <div class="edit-card">
+
+                    <div class="text-center mb-5">
+                        <div class="d-inline-block bg-light rounded-circle p-3 mb-3 text-warning" style="font-size: 28px;">
+                            <i class="fa fa-star"></i>
+                        </div>
+                        <h3 class="edit-title">Update Your Review</h3>
+                        <p class="text-muted">Change your rating or feedback</p>
+                    </div>
+
+                    <form asp-action="EditReview" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="CustomerName" />
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 small border-0 py-2"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="Rating" class="form-label">Rating</label>
+                            <select asp-for="Rating" class="custom-input input-select">
+                                <option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+                                <option value="4">⭐⭐⭐⭐ (4 - Very Good)</option>
+                                <option value="3">⭐⭐⭐ (3 - Good)</option>
+                                <option value="2">⭐⭐ (2 - Fair)</option>
+                                <option value="1">⭐ (1 - Poor)</option>
+                            </select>
+                            <span asp-validation-for="Rating" class="text-danger small mt-1 d-block fw-semibold"></span>
+                        </div>
+
+                        <div class="mb-5">
+                            <label asp-for="Comment" class="form-label">Comment</label>
+                            <textarea asp-for="Comment" class="custom-input input-textarea" rows="5" placeholder="Share your experience..."></textarea>
+                            <span asp-validation-for="Comment" class="text-danger small mt-1 d-block fw-semibold"></span>
+                        </div>
+
+                        <div class="d-flex gap-3 action-buttons">
+                            <button type="submit" class="btn-save flex-grow-1">
+                                <i class="fa fa-save me-2"></i> Save Changes
+                            </button>
+                            <a asp-action="Index" class="btn-cancel">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

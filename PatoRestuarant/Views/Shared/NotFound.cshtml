@@ -1,0 +1,31 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Page Not Found";
+}
+
+<div class="notfound-wrapper">
+    <div class="notfound-card">
+        <div>
+            <span class="error-code-badge">404 Error</span>
+        </div>
+
+        <div class="notfound-icon-box">
+            <i class="fa fa-search-minus"></i>
+        </div>
+
+        <h2 class="notfound-title">Record Not Found</h2>
+
+        <p class="notfound-desc">
+            The item or page you are looking for might have been removed, had its ID changed, or is temporarily unavailable.
+        </p>
+
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <button onclick="window.history.back()" class="btn-return-secondary">
+                <i class="fa fa-arrow-left"></i> Go Back
+            </button>
+            <a asp-controller="AdminHome" asp-action="Index" class="btn-return-primary">
+                <i class="fa fa-tachometer-alt"></i> Dashboard Home
+            </a>
+        </div>
+    </div>
+</div>

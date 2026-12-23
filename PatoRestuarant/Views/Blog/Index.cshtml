@@ -1,0 +1,87 @@
+﻿@section title {
+    Blog
+}
+@model List<PatoRestuarant.Models.Blog>
+
+<section class="bg-title-page flex-c-m p-t-160 p-b-80 p-l-15 p-r-15" style="background-image: url('/images/bg-title-page-03.webp');">
+    <h2 class="tit6 t-center">
+        Blog
+    </h2>
+</section>
+
+<section>
+    <div class="bread-crumb bo5-b p-t-17 p-b-17">
+        <div class="container">
+            <a href="/" class="txt27">Home</a>
+            <span class="txt29 m-l-10 m-r-10">/</span>
+            <span class="txt29">Blog</span>
+        </div>
+    </div>
+
+    <div class="container p-t-80 p-b-120">
+        @if (Model != null && Model.Any())
+        {
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6 col-lg-4 p-b-40">
+                        <div class="blog-card">
+
+                            <div class="blog-img-box">
+                                <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id">
+                                    <img src="@item.ImageUrl" alt="@item.Title" loading="lazy" decoding="async">
+                                </a>
+                                <div class="date-blo4 flex-col-c-m">
+                                    <span class="txt30 m-b-4">
+                                        @item.PublishedDate.Day
+                                    </span>
+                                    <span class="txt31">
+                                        @item.PublishedDate.ToString("MMM, yyyy")
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="blog-content">
+                                <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id" class="blog-title">
+                                    @item.Title
+                                </a>
+
+                                <p class="blog-text">
+                                    @item.Content
+                                </p>
+
+                                <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id" class="read-more-btn">
+                                    Continue Reading <i class="fa-solid fa-arrow-right-long"></i>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (ViewBag.TotalPages > 1)
+            {
+                <div class="pagination flex-c-m flex-w p-t-30">
+                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                    {
+                        <a href="@Url.Action("Index", new { page = i })"
+                           class="item-pagination flex-c-m trans-0-4 @(i == ViewBag.CurrentPage ? "active-pagination" : "") m-2">
+                            @i
+                        </a>
+                    }
+                </div>
+            }
+        }
+        else
+        {
+            <div class="row justify-content-center">
+                <div class="col-12 text-center p-t-50">
+                    <div class="alert alert-info bo-rad-10 shadow-sm d-inline-block" style="background-color: #f8f9fa; border: none; color: #555; padding: 15px 30px;">
+                        <i class="fa fa-info-circle m-r-10 text-primary"></i> No blog posts available at the moment.
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,117 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit Table";
+}
+
+@model PatoRestuarant.Models.Table
+
+@section BreadCrumb {
+    <div class="row mb-4 px-3 mt-3">
+        <div class="col-12">
+            <div class="page-breadcrumb-custom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="breadcrumb-title d-flex align-items-center gap-2">
+                    <i class="fa fa-pencil" style="color: #3b82f6; font-size: 1.15rem;"></i>
+                    <span>Edit Table</span>
+                </div>
+
+                <nav aria-label="breadcrumb">
+                    <ul class="custom-breadcrumb">
+                        <li><a asp-controller="Home" asp-action="Index"><i class="fa fa-globe me-1"></i> Website Home</a></li>
+                        <li class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></li>
+                        <li><a asp-controller="AdminHome" asp-action="Index">Admin Home</a></li>
+                        <li class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></li>
+                        <li><a asp-controller="AdminTable" asp-action="Index">All Tables</a></li>
+                        <li class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></li>
+                        <li class="active-item">Edit Table</li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+            <div class="dashboard-card">
+
+                <div class="card-header-modern">
+                    <h5 class="fw-bold mb-0 text-dark">
+                        <i class="fa fa-chair me-2 text-muted"></i> Edit Table Info
+                    </h5>
+                    <p class="text-muted small mb-0 mt-1">Update seating capacity and location for the selected table.</p>
+                </div>
+
+                <form method="post" class="form-horizontal">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="card-body-modern">
+
+                        <!-- Table Number -->
+                        <div class="form-group row mb-4 align-items-center">
+                            <label asp-for="TableNumber" class="col-sm-3 text-start text-sm-end form-label-custom mb-2 mb-sm-0">Table Number</label>
+                            <div class="col-sm-9">
+                                <input asp-for="TableNumber" class="form-control custom-form-control" placeholder="Enter Table Number..." />
+                                <span asp-validation-for="TableNumber" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Capacity -->
+                        <div class="form-group row mb-4 align-items-center">
+                            <label asp-for="Capacity" class="col-sm-3 text-start text-sm-end form-label-custom mb-2 mb-sm-0">Capacity</label>
+                            <div class="col-sm-9">
+                                <input asp-for="Capacity" type="number" class="form-control custom-form-control" placeholder="Enter Table Capacity (e.g. 4)..." />
+                                <span asp-validation-for="Capacity" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="form-group row mb-4 align-items-center">
+                            <label asp-for="LocationArea" class="col-sm-3 text-start text-sm-end form-label-custom mb-2 mb-sm-0">Location</label>
+                            <div class="col-sm-9">
+                                <select asp-for="LocationArea" class="form-select custom-form-control">
+                                    <option value="Main Hall">Main Hall</option>
+                                    <option value="Window View">Window View</option>
+                                    <option value="Family Corner">Family Corner</option>
+                                    <option value="Outdoor Terrace">Outdoor Terrace</option>
+                                    <option value="VIP Lounge">VIP Lounge</option>
+                                    <option value="Bar Lounge">Bar Lounge</option>
+                                    <option value="Roof Garden">Roof Garden</option>
+                                </select>
+                                <span asp-validation-for="LocationArea" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" style="border-color: #edf2f7;" />
+
+                        <!-- Status -->
+                        <div class="form-group row mb-2 align-items-center">
+                            <label asp-for="IsActive" class="col-sm-3 text-start text-sm-end form-label-custom mb-2 mb-sm-0">Status</label>
+                            <div class="col-sm-9 d-flex align-items-center">
+                                <div class="form-check form-switch custom-switch d-flex align-items-center">
+                                    <input asp-for="IsActive" class="form-check-input" type="checkbox" id="isActiveSwitch" />
+                                    <label class="form-check-label" for="isActiveSwitch">Active / Available</label>
+                                </div>
+                                <span asp-validation-for="IsActive" class="text-danger ms-3 small"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="footer-actions d-flex justify-content-end gap-2">
+                        <a asp-controller="AdminTable" asp-action="Index" class="btn-custom-secondary">Cancel</a>
+                        <button type="submit" class="btn-custom-primary d-inline-flex align-items-center gap-2">
+                            <i class="fa fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,134 @@
+﻿@model PatoRestuarant.Models.Table
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Table Details";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-md-11">
+        <div class="details-card">
+
+            <div class="details-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="avatar-circle">
+                        @(string.IsNullOrEmpty(Model.TableNumber) ? "U" : Model.TableNumber.Substring(0, 1).ToUpper())
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0 text-dark">@Model.TableNumber</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4">
+                <div class="meta-box mb-4">
+                    <div class="text-uppercase text-muted small fw-bold mb-1" style="letter-spacing: 0.6px;">Location</div>
+                    <h5 class="fw-semibold text-dark mb-0">@Model.LocationArea</h5>
+                </div>
+
+                <div class="meta-box mb-4">
+                    <div class="text-uppercase text-muted small fw-bold mb-1" style="letter-spacing: 0.6px;">Capacity</div>
+                    <h5 class="fw-semibold text-dark mb-0">@Model.Capacity</h5>
+                </div>
+
+                <div class="meta-box mb-4">
+                    <div class="text-uppercase text-muted small fw-bold mb-1" style="letter-spacing: 0.6px;">Status</div>
+                    @if (Model.IsActive)
+                    {
+                        <h5 class="fw-semibold text-success mb-0">Available</h5>
+                    }
+                    else
+                    {
+                        <h5 class="fw-semibold text-danger mb-0">Occupied</h5>
+                    }
+                </div>
+
+                <div class="meta-box mb-4">
+                    <div class="text-uppercase text-muted small fw-bold mb-1" style="letter-spacing: 0.6px;">Reservations</div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table id="zero_config" class="table table-striped table-bordered text-center align-middle">
+                                            <thead class="table-info">
+                                                <tr>
+                                                    <th>Customer</th>
+                                                    <th>Phone</th>
+                                                    <th>Date</th>
+                                                    <th>Time</th>
+                                                    <th>Guests</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @if (Model.Reservations != null && Model.Reservations.Any())
+                                                {
+                                                    @foreach (var item in Model.Reservations)
+                                                    {
+                                                        <tr>
+                                                            <td><strong>@item.CustomerName</strong></td>
+                                                            <td>@item.CustomerPhone</td>
+                                                            <td>@item.ReservationDate.ToString("yyyy-MM-dd")</td>
+                                                            <td>@item.StartTime.ToString(@"hh\:mm")</td>
+                                                            <td>
+                                                                <span class="badge bg-secondary">
+                                                                    @item.GuestCount People
+                                                                </span>
+                                                            </td>
+                                                            <td>
+                                                                @if (item.Status == ReservationStatus.Pending)
+                                                                {
+                                                                    <span class="badge bg-warning text-dark">Pending</span>
+                                                                }
+                                                                else if (item.Status == ReservationStatus.Confirmed)
+                                                                {
+                                                                    <span class="badge bg-success">Confirmed</span>
+                                                                }
+                                                                else if (item.Status == ReservationStatus.Cancelled)
+                                                                {
+                                                                    <span class="badge bg-danger">Cancelled</span>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <span class="badge bg-info">Completed</span>
+                                                                }
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <tr>
+                                                        <td colspan="6" class="text-center py-4">
+                                                            <i class="fas fa-calendar-times fa-2x text-muted mb-2"></i>
+                                                            <div class="text-muted">No reservations found.</div>
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 pt-3 border-top">
+                    <a asp-action="Index" class="btn-back">
+                        <i class="fa fa-arrow-left me-1"></i> Back to Tables
+                    </a>
+
+                    <div class="d-flex gap-2">
+                        <form asp-action="Delete" asp-route-id="@Model.Id" method="get" class="d-inline m-0" onsubmit="return confirm('Are you sure you want to delete this table?');">
+                            <button type="submit" class="btn-delete-msg">
+                                <i class="fa fa-trash me-1"></i> Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

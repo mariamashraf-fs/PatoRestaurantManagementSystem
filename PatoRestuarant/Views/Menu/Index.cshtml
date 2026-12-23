@@ -1,0 +1,108 @@
+﻿@model List<IGrouping<string, MenuItem>>
+
+@section title {
+    Menu
+}
+
+<!-- Title Page -->
+<section class="bg-title-page flex-c-m p-t-160 p-b-80 p-l-15 p-r-15" style="background-image: url(/images/bg-title-page-01.jpg);">
+    <h2 class="tit6 t-center">Pato Menu</h2>
+</section>
+
+<!-- Main menu -->
+<section class="section-mainmenu p-t-110 p-b-70 bg1-pattern">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-10 col-lg-6 p-r-35 p-r-15-lg m-l-r-auto">
+                @foreach (var category in Model.Take(Model.Count / 2))
+                {
+                    <div class="wrap-item-mainmenu p-b-22">
+                        <a href="#@category.Key">
+                            <h3 class="tit-mainmenu tit10 p-b-25">@category.Key</h3>
+                        </a>
+
+                        @foreach (var item in category)
+                        {
+                            <div class="item-mainmenu m-b-36">
+                                <div class="flex-w flex-b m-b-3">
+                                    <a asp-controller="Menu" asp-action="Details" asp-route-id="@item.Id" class="name-item-mainmenu txt21">@item.Name</a>
+                                    <div class="line-item-mainmenu bg3-pattern"></div>
+                                    <div class="price-item-mainmenu txt22">$@item.Price</div>
+                                </div>
+                                <span class="info-item-mainmenu txt23">@item.Description</span>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="col-md-10 col-lg-6 p-l-35 p-l-15-lg m-l-r-auto">
+                @foreach (var category in Model.Skip(Model.Count / 2))
+                {
+                    <div class="wrap-item-mainmenu p-b-22">
+                        <a href="#@category.Key">
+                            <h3 class="tit-mainmenu tit10 p-b-25">@category.Key</h3>
+                        </a>
+
+                        @foreach (var item in category)
+                        {
+                            <div class="item-mainmenu m-b-36">
+                                <div class="flex-w flex-b m-b-3">
+                                    <a asp-controller="Menu" asp-action="Details" asp-route-id="@item.Id" class="name-item-mainmenu txt21">@item.Name</a>
+                                    <div class="line-item-mainmenu bg3-pattern"></div>
+                                    <div class="price-item-mainmenu txt22">$@item.Price</div>
+                                </div>
+                                <span class="info-item-mainmenu txt23">@item.Description</span>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@foreach (var category in Model)
+{
+    <section class="section-lunch bgwhite" id="@category.Key">
+        <div class="header-lunch parallax0 parallax100 blurred-dark-bg" style="--bg-img: url('@category.FirstOrDefault()?.ImageUrl');">
+            <div class="bg1-overlay t-center p-t-170 p-b-165">
+                <h2 class="tit4 t-center">@category.Key</h2>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row p-t-108 p-b-70">
+                <div class="col-md-8 col-lg-6 m-l-r-auto">
+                    @foreach (var item in category.Take(category.Count() / 2))
+                    {
+                        <div class="blo3 flex-w flex-col-l-sm m-b-30">
+                            <div class="pic-blo3 size20 bo-rad-10 hov-img-zoom m-r-28">
+                                <a asp-controller="Menu" asp-action="Details" asp-route-id="@item.Id"><img src="@item.ImageUrl" alt="IMG-MENU" loading="lazy" decoding="async"></a>
+                            </div>
+                            <div class="text-blo3 size21 flex-col-l-m">
+                                <a href="#" class="txt21 m-b-3">@item.Name</a>
+                                <span class="txt23">@item.Description</span>
+                                <span class="txt22 m-t-20">@item.Price</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="col-md-8 col-lg-6 m-l-r-auto">
+                    @foreach (var item in category.Skip(category.Count() / 2))
+                    {
+                        <div class="blo3 flex-w flex-col-l-sm m-b-30">
+                            <div class="pic-blo3 size20 bo-rad-10 hov-img-zoom m-r-28">
+                                <a asp-controller="Menu" asp-action="Details" asp-route-id="@item.Id"><img src="@item.ImageUrl" alt="IMG-MENU" loading="lazy" decoding="async"></a>
+                            </div>
+                            <div class="text-blo3 size21 flex-col-l-m">
+                                <a href="#" class="txt21 m-b-3">@item.Name</a>
+                                <span class="txt23">@item.Description</span>
+                                <span class="txt22 m-t-20">@item.Price</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+}

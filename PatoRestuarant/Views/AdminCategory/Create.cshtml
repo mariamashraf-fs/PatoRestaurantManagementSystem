@@ -1,0 +1,93 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add New Category";
+}
+
+@model Category
+
+@section BreadCrumb {
+    <div class="row mb-4 px-3 mt-3">
+        <div class="col-12">
+            <div class="page-breadcrumb-custom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="breadcrumb-title d-flex align-items-center gap-2">
+                    <i class="fa fa-list" style="color: #3b82f6; font-size: 1.15rem;"></i>
+                    <span>Category Dashboard</span>
+                </div>
+
+                <nav aria-label="breadcrumb">
+                    <ul class="custom-breadcrumb">
+                        <li><a asp-controller="Home" asp-action="Index"><i class="fa fa-globe me-1"></i> Website Home</a></li>
+                        <li class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></li>
+                        <li><a asp-controller="AdminHome" asp-action="Index">Admin Home</a></li>
+                        <li class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></li>
+                        <li><a asp-controller="AdminCategory" asp-action="Index">All Categories</a></li>
+                        <li class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></li>
+                        <li class="active-item">Add Category</li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+            <div class="dashboard-card">
+
+                <div class="card-header-modern">
+                    <h5 class="fw-bold mb-0 text-dark">
+                        <i class="fas fa-tags me-2 text-muted"></i> Category Details
+                    </h5>
+                    <p class="text-muted small mb-0 mt-1">Add a new category to organize your menu items.</p>
+                </div>
+
+                <form asp-action="Create" method="post" class="form-horizontal">
+                    <div class="card-body-modern">
+
+                        <!-- Name -->
+                        <div class="form-group row mb-4 align-items-center">
+                            <label asp-for="Name" class="col-sm-3 text-start text-sm-end form-label-custom mb-2 mb-sm-0">Name</label>
+                            <div class="col-sm-9">
+                                <input asp-for="Name" class="form-control custom-form-control" placeholder="Enter category name" />
+                                <span asp-validation-for="Name" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group row mb-4">
+                            <label asp-for="Description" class="col-sm-3 text-start text-sm-end form-label-custom pt-2 mb-2 mb-sm-0">Description</label>
+                            <div class="col-sm-9">
+                                <textarea asp-for="Description" class="form-control custom-form-control" rows="4" placeholder="Enter category description"></textarea>
+                                <span asp-validation-for="Description" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Display Order -->
+                        <div class="form-group row mb-4 align-items-center">
+                            <label asp-for="DisplayOrder" class="col-sm-3 text-start text-sm-end form-label-custom mb-2 mb-sm-0">Display Order</label>
+                            <div class="col-sm-9">
+                                <input asp-for="DisplayOrder" type="number" class="form-control custom-form-control" placeholder="Enter display order (e.g. 1)" />
+                                <span asp-validation-for="DisplayOrder" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="footer-actions d-flex justify-content-end gap-2">
+                        <a asp-controller="AdminCategory" asp-action="Index" class="btn-custom-secondary">Cancel</a>
+                        <button type="submit" class="btn-custom-primary d-inline-flex align-items-center gap-2">
+                            <i class="fas fa-plus"></i> Create Category
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

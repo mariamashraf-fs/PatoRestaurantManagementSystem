@@ -1,0 +1,526 @@
+﻿@model PatoRestuarant.Models.ViewModels.HomeViewModel
+
+@section title {
+    Home
+}
+
+<!-- Slide1 - Hero Slider -->
+<section class="section-slide">
+    <div class="wrap-slick1">
+        <div class="swiper swiper-hero">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide item-slick1 item1-slick1"
+                     style="background-image: url(/images/slide1-01.jpg);">
+                    <div class="wrap-content-slide1 sizefull flex-col-c-m p-l-15 p-r-15 p-t-150 p-b-170">
+                        <span class="caption1-slide1 txt1 t-center animated visible-false m-b-15" data-appear="fadeInDown">
+                            Welcome to
+                        </span>
+                        <h2 class="caption2-slide1 tit1 t-center animated visible-false m-b-37" data-appear="fadeInUp">
+                            Pato Place
+                        </h2>
+                        <div class="wrap-btn-slide1 animated visible-false" data-appear="zoomIn">
+                            <a asp-controller="Menu" class="btn1 flex-c-m size1 txt3 trans-0-4">Look Menu</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide item-slick1 item2-slick1"
+                     style="background-image: url(/images/master-slides-02.jpg);">
+                    <div class="wrap-content-slide1 sizefull flex-col-c-m p-l-15 p-r-15 p-t-150 p-b-170">
+                        <span class="caption1-slide1 txt1 t-center animated visible-false m-b-15" data-appear="rollIn">
+                            Welcome to
+                        </span>
+                        <h2 class="caption2-slide1 tit1 t-center animated visible-false m-b-37" data-appear="lightSpeedIn">
+                            Pato Place
+                        </h2>
+                        <div class="wrap-btn-slide1 animated visible-false" data-appear="slideInUp">
+                            <a asp-controller="Menu" class="btn1 flex-c-m size1 txt3 trans-0-4">Look Menu</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide item-slick1 item3-slick1"
+                     style="background-image: url(/images/master-slides-01.jpg);">
+                    <div class="wrap-content-slide1 sizefull flex-col-c-m p-l-15 p-r-15 p-t-150 p-b-170">
+                        <span class="caption1-slide1 txt1 t-center animated visible-false m-b-15" data-appear="rotateInDownLeft">
+                            Welcome to
+                        </span>
+                        <h2 class="caption2-slide1 tit1 t-center animated visible-false m-b-37" data-appear="rotateInUpRight">
+                            Pato Place
+                        </h2>
+                        <div class="wrap-btn-slide1 animated visible-false" data-appear="rotateIn">
+                            <a asp-controller="Menu" class="btn1 flex-c-m size1 txt3 trans-0-4">Look Menu</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="arrow-slick1 prev-slick1"><i class="fa-solid fa-angle-left" aria-hidden="true"></i></button>
+        <button class="arrow-slick1 next-slick1"><i class="fa-solid fa-angle-right" aria-hidden="true"></i></button>
+        <div class="wrap-slick1-dots"></div>
+    </div>
+</section>
+
+<!-- Welcome -->
+<section class="section-welcome bg1-pattern p-t-120 p-b-105">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 p-t-45 p-b-30">
+                <div class="wrap-text-welcome t-center">
+                    <span class="tit2 t-center">Italian Restaurant</span>
+                    <h3 class="tit3 t-center m-b-35 m-t-5">Welcome</h3>
+                    <p class="t-center m-b-22 size3 m-l-r-auto">
+                        Donec quis lorem nulla. Nunc eu odio mi. Morbi nec lobortis est. Sed fringilla, nunc sed
+                        imperdiet lacinia, nisl ante egestas mi, ac facilisis ligula sem id neque.
+                    </p>
+                    <a asp-controller="About" class="txt4">
+                        Our Story
+                        <i class="fa-solid fa-arrow-right-long m-l-10" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 p-b-30">
+                <div class="wrap-pic-welcome size2 bo-rad-10 hov-img-zoom m-l-r-auto">
+                    <img src="/images/our-story-01.webp" alt="IMG-OUR" loading="lazy" decoding="async">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Intro -->
+<section class="section-intro">
+    <div class="header-intro parallax100 t-center p-t-135 p-b-158" style="background-image: url(/images/bg-intro-01.jpg);">
+        <span class="tit2 p-l-15 p-r-15">Discover</span>
+        <h3 class="tit4 t-center p-l-15 p-r-15 p-t-3">Pato Place</h3>
+    </div>
+
+    <div class="content-intro bg-white p-t-77 p-b-133">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 p-t-30">
+                    <div class="blo1">
+                        <div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom">
+                            <a asp-controller="About" asp-action="Index">
+                                <img src="/images/bg-intro-01.webp" alt="IMG-INTRO" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                        <div class="wrap-text-blo1 p-t-35">
+                            <a asp-controller="About" asp-action="Index">
+                                <h4 class="txt5 color0-hov trans-0-4 m-b-13">Romantic Restaurant</h4>
+                            </a>
+                            <p class="m-b-20">Phasellus lorem enim, luctus ut velit eget, con-vallis egestas eros.</p>
+                            <a asp-controller="About" asp-action="Index" class="txt4">
+                                Learn More
+                                <i class="fa-solid fa-arrow-right-long m-l-10" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 p-t-30">
+                    <div class="blo1">
+                        <div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom">
+                            <a asp-controller="Menu" asp-action="Index">
+                                <img src="/images/events/event-15.jpg" alt="IMG-INTRO" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                        <div class="wrap-text-blo1 p-t-35">
+                            <a asp-controller="Menu" asp-action="Index">
+                                <h4 class="txt5 color0-hov trans-0-4 m-b-13">Delicious Food</h4>
+                            </a>
+                            <p class="m-b-20">Aliquam eget aliquam magna, quis posuere risus ac justo ipsum nibh urna</p>
+                            <a asp-controller="Menu" asp-action="Index" class="txt4">
+                                Learn More
+                                <i class="fa-solid fa-arrow-right-long m-l-10" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 p-t-30">
+                    <div class="blo1">
+                        <div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom">
+                            <a href="#events">
+                                <img src="/images/event-02.webp" alt="IMG-INTRO" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                        <div class="wrap-text-blo1 p-t-35">
+                            <a href="#events">
+                                <h4 class="txt5 color0-hov trans-0-4 m-b-13">Special Events</h4>
+                            </a>
+                            <p class="m-b-20">Join us for special events, celebrations, and memorable experiences at Pato Restaurant.</p>
+                            <a href="#events" class="txt4">
+                                Learn More
+                                <i class="fa-solid fa-arrow-right-long m-l-10" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our menu -->
+<section class="section-ourmenu bg2-pattern p-t-115 p-b-120">
+    <div class="container">
+        <div class="title-section-ourmenu t-center m-b-22">
+            <span class="tit2 t-center">Discover</span>
+            <h3 class="tit5 t-center m-t-2">Our Menu</h3>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+                            <img src="/images/menu/smoothie.jpg" alt="Smoothies" loading="lazy" decoding="async">
+                            <a asp-controller="Menu" asp-action="Index" asp-fragment="Smoothies" class="btn2 flex-c-m txt5 ab-c-m size">Smoothies</a>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+                            <img src="/images/menu/fries.jpg" alt="Hot Appetizers" loading="lazy" decoding="async">
+                            <a asp-controller="Menu" asp-action="Index" asp-fragment="Hot Appetizers" class="btn2 flex-c-m txt5 ab-c-m size5">Hot Appetizers</a>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+                            <img src="/images/menu/lava-cake.jpg" alt="Cakes & Pastries" loading="lazy" decoding="async">
+                            <a asp-controller="Menu" asp-action="Index" asp-fragment="Cakes & Pastries" class="btn2 flex-c-m txt5 ab-c-m size6">Cakes & Pastries</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+                            <img src="/images/menu/fb733780-5608-4b6b-be7f-5af31e8a888d.jpg" alt="Prime Steaks" loading="lazy" decoding="async">
+                            <a asp-controller="Menu" asp-action="Index" asp-fragment="Prime Steaks" class="btn2 flex-c-m txt5 ab-c-m size7">Prime Steaks</a>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+                            <img src="/images/menu/salmon.jpg" alt="Fresh Seafood" loading="lazy" decoding="async">
+                            <a asp-controller="Menu" asp-action="Index" asp-fragment="Fresh Seafood" class="btn2 flex-c-m txt5 ab-c-m size8">Fresh Seafood</a>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+                            <img src="/images/menu/tiramisu.jpg" alt="Italian Desserts" loading="lazy" decoding="async">
+                            <a asp-controller="Menu" asp-action="Index" asp-fragment="Italian Desserts" class="btn2 flex-c-m txt5 ab-c-m size9">Italian Desserts</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Event Slider -->
+<section class="section-event" id="events">
+    <div class="wrap-slick2">
+        <div class="swiper swiper-event">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide item-slick2 item1-slick2" style="background-image: url(/images/bg-event-01.jpg);">
+                    <div class="wrap-content-slide2 p-t-115 p-b-208">
+                        <div class="container">
+                            <div class="title-event t-center m-b-52">
+                                <span class="tit2 p-l-15 p-r-15">Upcoming</span>
+                                <h3 class="tit6 t-center p-l-15 p-r-15 p-t-3">Events</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @foreach (var item in Model.Events)
+                {
+                    <div class="swiper-slide item-slick2 item2-slick2" style="background-image: url(/images/bg-event-02.jpg);">
+                        <div class="wrap-content-slide2 p-t-115 p-b-208">
+                            <div class="container">
+                                <div class="title-event t-center m-b-52">
+                                    <span class="tit2 p-l-15 p-r-15">Upcoming</span>
+                                    <h3 class="tit6 t-center p-l-15 p-r-15 p-t-3">Events</h3>
+                                </div>
+
+                                <div class="blo2 flex-w flex-str flex-col-c-m-lg animated visible-false" data-appear="fadeInDown">
+                                    <a asp-controller="Home" asp-action="Event" asp-route-id="@item.Id" class="wrap-pic-blo2 bg2-blo2" style="background-image: url('@item.ImageUrl');">
+                                        <div class="time-event size10 txt6 effect1">
+                                            <span class="txt-effect1 flex-c-m">@item.EventDate.ToString("hh:mm tt dddd - dd MMMM yyyy")</span>
+                                        </div>
+                                    </a>
+
+                                    <div class="wrap-text-blo2 flex-col-c-m p-l-40 p-r-40 p-t-45 p-b-30">
+                                        <h4 class="tit7 t-center m-b-10">@item.Title</h4>
+                                        <p class="t-center">@item.Description</p>
+
+                                        @{
+                                            var remaining = item.EventDate - DateTime.Now;
+                                            int days = remaining > TimeSpan.Zero ? (int)remaining.TotalDays : 0;
+                                            int hours = remaining > TimeSpan.Zero ? remaining.Hours : 0;
+                                            int minutes = remaining > TimeSpan.Zero ? remaining.Minutes : 0;
+                                            int seconds = remaining > TimeSpan.Zero ? remaining.Seconds : 0;
+                                        }
+
+                                        <div class="flex-sa-m flex-w w-full m-t-40 countdown-target" data-date="@item.EventDate.ToString("yyyy-MM-ddTHH:mm:ss")">
+                                            <div class="size11 flex-col-c-m">
+                                                <span class="dis-block t-center txt7 m-b-2 days">@days</span>
+                                                <span class="dis-block t-center txt8">Days</span>
+                                            </div>
+                                            <div class="size11 flex-col-c-m">
+                                                <span class="dis-block t-center txt7 m-b-2 hours">@hours</span>
+                                                <span class="dis-block t-center txt8">Hours</span>
+                                            </div>
+                                            <div class="size11 flex-col-c-m">
+                                                <span class="dis-block t-center txt7 m-b-2 minutes">@minutes</span>
+                                                <span class="dis-block t-center txt8">Minutes</span>
+                                            </div>
+                                            <div class="size11 flex-col-c-m">
+                                                <span class="dis-block t-center txt7 m-b-2 seconds">@seconds</span>
+                                                <span class="dis-block t-center txt8">Seconds</span>
+                                            </div>
+                                        </div>
+
+                                        <a asp-controller="Home" asp-action="Event" asp-route-id="@item.Id" class="txt4 m-t-40">
+                                            View Details
+                                            <i class="fa-solid fa-arrow-right-long m-l-10" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Review Slider -->
+<section class="section-review p-t-115">
+    <div class="title-review t-center m-b-2">
+        <span class="tit2 p-l-15 p-r-15">Customers Say</span>
+        <h3 class="tit8 t-center p-l-20 p-r-15 p-t-3">Review</h3>
+    </div>
+
+    <div class="wrap-slick3">
+        <div class="swiper swiper-review">
+            <div class="swiper-wrapper">
+                @if (ViewBag.CustomerReviews != null && ((List<PatoRestuarant.Models.Review>)ViewBag.CustomerReviews).Any())
+                {
+                    @foreach (var rev in (List<PatoRestuarant.Models.Review>)ViewBag.CustomerReviews)
+                    {
+                        <div class="swiper-slide item-slick3">
+                            <div class="wrap-content-slide3 p-b-50 p-t-50">
+                                <div class="container">
+                                    <div class="pic-review wrap-cir-pic m-l-r-auto animated visible-false d-flex align-items-center justify-content-center shadow-sm"
+                                         data-appear="zoomIn"
+                                         style="width: 75px; height: 75px; min-width: 75px; border-radius: 50%; background: linear-gradient(135deg, #1f2937, #111827); border: 3px solid #d61c22;">
+                                        <span style="font-family: 'Montserrat', sans-serif; font-size: 1.6rem; font-weight: 700; color: #ffffff; line-height: 1; text-transform: uppercase;">
+                                            @(string.IsNullOrWhiteSpace(rev.CustomerName) ? "G" : rev.CustomerName.Trim()[0].ToString())
+                                        </span>
+                                    </div>
+
+                                    <div class="content-review m-t-33 animated visible-false" data-appear="fadeInUp">
+                                        <p class="t-center txt12 size15 m-l-r-auto">“ @rev.Comment ”</p>
+
+                                        <div class="star-review fs-18 color0 flex-c-m m-t-12">
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                if (i <= rev.Rating)
+                                                {
+                                                    <i class="fa-solid fa-star text-warning" aria-hidden="true"></i>
+                                                }
+                                                else
+                                                {
+                                                    <i class="fa-solid fa-star" style="color: #e2e8f0;" aria-hidden="true"></i>
+                                                }
+                                            }
+                                        </div>
+
+                                        <div class="more-review txt4 t-center animated visible-false m-t-32" data-appear="fadeInUp">
+                                            @rev.CustomerName ˗ @rev.ReviewDate.ToString("MMM yyyy")
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="swiper-slide item-slick3">
+                        <div class="wrap-content-slide3 p-b-50 p-t-50 text-center">
+                            <p class="txt12">No reviews available yet. Be the first to share your experience!</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <button class="arrow-slick3 prev-slick3"><i class="fa-solid fa-angle-left" aria-hidden="true"></i></button>
+        <button class="arrow-slick3 next-slick3"><i class="fa-solid fa-angle-right" aria-hidden="true"></i></button>
+        <div class="wrap-slick3-dots m-t-30"></div>
+    </div>
+</section>
+
+<!-- Review Notification Alert -->
+@if (TempData["ReviewSubmitted"] != null)
+{
+    <div class="container m-t-30">
+        <div class="alert alert-success text-center bo-rad-10 shadow-sm" role="alert" style="background-color: #ecfdf5; border-color: #a7f3d0; color: #065f46;">
+            <i class="fa fa-check-circle me-2"></i> @TempData["ReviewSubmitted"]
+        </div>
+    </div>
+}
+@if (TempData["ReviewError"] != null)
+{
+    <div class="container m-t-30">
+        <div class="alert alert-danger text-center bo-rad-10 shadow-sm" role="alert">
+            <i class="fa fa-exclamation-circle me-2"></i> @TempData["ReviewError"]
+        </div>
+    </div>
+}
+
+<!-- Trigger Button -->
+<div class="flex-c-m p-t-40 p-b-50">
+    <button type="button" class="btn-review-trigger" onclick="toggleReviewForm()">
+        <i class="fa fa-star" style="color: #f59e0b;"></i> Leave A Review
+    </button>
+</div>
+
+<!-- Collapsible Review Form -->
+<div id="leaveReviewContainer" style="display: none;" class="container p-b-80">
+    <div class="review-card-wrapper">
+        <div class="text-center p-b-35">
+            <span class="tit2 p-b-5 d-block" style="color: #d61c22; font-size: 1.2rem;">Feedback</span>
+            <h4 class="review-form-title">Share Your Experience</h4>
+        </div>
+
+        <form asp-controller="Home" asp-action="LeaveReview" method="post" id="reviewForm">
+            @Html.AntiForgeryToken()
+
+            <div class="row">
+                <div class="col-md-6 m-b-22">
+                    <label class="review-label" asp-for="NewReview.CustomerName">Your Name</label>
+                    <input class="review-input-modern" asp-for="NewReview.CustomerName" placeholder="e.g. John Doe" />
+                    <span asp-validation-for="NewReview.CustomerName" class="text-danger small mt-1 d-block"></span>
+                </div>
+
+                <div class="col-md-6 m-b-22">
+                    <label class="review-label" asp-for="NewReview.Rating">Rating</label>
+                    <select class="review-input-modern" asp-for="NewReview.Rating">
+                        <option value="">-- Choose Rating --</option>
+                        <option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+                        <option value="4">⭐⭐⭐⭐ (4 - Very Good)</option>
+                        <option value="3">⭐⭐⭐ (3 - Good)</option>
+                        <option value="2">⭐⭐ (2 - Fair)</option>
+                        <option value="1">⭐ (1 - Poor)</option>
+                    </select>
+                    <span asp-validation-for="NewReview.Rating" class="text-danger small mt-1 d-block"></span>
+                </div>
+
+                <div class="col-12 m-b-28">
+                    <label class="review-label" asp-for="NewReview.Comment">Your Review</label>
+                    <textarea class="review-textarea-modern" asp-for="NewReview.Comment" placeholder="Tell us about the food, ambiance, and service..."></textarea>
+                    <span asp-validation-for="NewReview.Comment" class="text-danger small mt-1 d-block"></span>
+                </div>
+            </div>
+
+            <div class="flex-c-m">
+                <button type="submit" class="btn-submit-review">
+                    Submit Review <i class="fa fa-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Video -->
+<section class="section-video parallax100" style="background-image: url(/images/bg-cover-video-02.jpg);">
+    <div class="content-video t-center p-t-225 p-b-250">
+        <span class="tit2 p-l-15 p-r-15">Discover</span>
+        <h3 class="tit4 t-center p-l-15 p-r-15 p-t-3">Our Video</h3>
+
+        <div class="btn-play ab-center size16 hov-pointer m-l-r-auto m-t-43 m-b-33" data-bs-toggle="modal" data-bs-target="#modal-video-01">
+            <div class="flex-c-m sizefull bo-cir bgwhite color1 hov1 trans-0-4">
+                <i class="fa-solid fa-play fs-18 m-l-2" aria-hidden="true"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog -->
+<section class="section-blog bg-white p-t-115 p-b-123">
+    <div class="container">
+        <div class="title-section-ourmenu t-center m-b-22">
+            <span class="tit2 t-center">Latest News</span>
+            <h3 class="tit5 t-center m-t-2">The Blog</h3>
+        </div>
+
+        <div class="row">
+            @foreach (var item in Model.Blogs)
+            {
+                <div class="col-md-4 p-t-30">
+                    <div class="blo1">
+                        <div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom pos-relative">
+                            <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id">
+                                <img src="@item.ImageUrl" alt="IMG-INTRO" loading="lazy" decoding="async" style="height:270px !important">
+                            </a>
+                            <div class="time-blog">@item.PublishedDate</div>
+                        </div>
+                        <div class="wrap-text-blo1 p-t-35">
+                            <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id">
+                                <h4 class="txt5 color0-hov trans-0-4 m-b-13">@item.Slug</h4>
+                            </a>
+                            <p class="m-b-20">@item.Content</p>
+                            <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id" class="txt4">
+                                Continue Reading
+                                <i class="fa-solid fa-arrow-right-long m-l-10" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Modal Video 01-->
+<div class="modal fade" id="modal-video-01" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document" data-bs-dismiss="modal">
+        <div class="close-mo-video-01 trans-0-4" data-bs-dismiss="modal" aria-label="Close">&times;</div>
+
+        <div class="wrap-video-mo-01">
+            <div class="w-full wrap-pic-w op-0-0">
+                <img src="/images/icons/video-16-9.jpg" alt="IMG" loading="lazy" decoding="async">
+            </div>
+            <div class="video-mo-01">
+                <iframe src="https://www.youtube.com/embed/5k1hSu2gdKE?rel=0&amp;showinfo=0" allowfullscreen loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function toggleReviewForm() {
+            var formBox = document.getElementById("leaveReviewContainer");
+            if (formBox.style.display === "none") {
+                formBox.style.display = "block";
+                formBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                formBox.style.display = "none";
+            }
+        }
+    </script>
+}

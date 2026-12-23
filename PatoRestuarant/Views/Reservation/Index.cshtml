@@ -1,0 +1,116 @@
+﻿@model Reservation
+
+@{
+    ViewData["Title"] = "Reservation";
+}
+
+@section title {
+    Pato Restaurant - Reservation
+}
+
+<!-- Title Page -->
+<section class="bg-title-page flex-c-m p-t-160 p-b-80 p-l-15 p-r-15" style="background-image: url(/images/bg-title-page-02.jpg);">
+    <h2 class="tit6 t-center">
+        Reservation
+    </h2>
+</section>
+
+<!-- Client Reservation Form -->
+<section class="section-reservation bg1-pattern p-t-100 p-b-113">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 p-b-30">
+                <div class="t-center">
+                    <span class="tit2 t-center">
+                        Reservation
+                    </span>
+                    <h3 class="tit3 t-center m-b-35 m-t-2">
+                        Book table
+                    </h3>
+                </div>
+
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger text-center mb-4">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success text-center mb-4 bo-rad-10 shadow-sm">
+                        <i class="fa fa-check-circle m-r-5"></i> @TempData["SuccessMessage"]
+                    </div>
+                }
+
+                <form asp-controller="Reservation" asp-action="Index" method="post" class="wrap-form-reservation size22 m-l-r-auto">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3 text-center fw-bold"></div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <!-- Date -->
+                            <span class="txt9">Date</span>
+                            <div class="wrap-inputdate pos-relative txt10 size12 bo2 bo-rad-10 m-t-3 m-b-10">
+                                <input asp-for="ReservationDate" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" class="bo-rad-10 sizefull txt10 p-l-20 p-r-20" />
+                            </div>
+                            <span asp-validation-for="ReservationDate" class="text-danger d-block mb-3"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <!-- Time -->
+                            <span class="txt9">Time</span>
+                            <div class="wrap-inputtime size12 bo2 bo-rad-10 m-t-3 m-b-10">
+                                <input asp-for="StartTime" type="time" class="bo-rad-10 sizefull txt10 p-l-20 p-r-20" />
+                            </div>
+                            <span asp-validation-for="StartTime" class="text-danger d-block mb-3"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <!-- Guests -->
+                            <span class="txt9">People</span>
+                            <div class="wrap-inputpeople size12 bo2 bo-rad-10 m-t-3 m-b-10">
+                                <input asp-for="GuestCount" type="number" min="1" max="20" class="bo-rad-10 sizefull txt10 p-l-20 p-r-20" placeholder="Number of guests" />
+                            </div>
+                            <span asp-validation-for="GuestCount" class="text-danger d-block mb-3"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <!-- Name -->
+                            <span class="txt9">Name</span>
+                            <div class="wrap-inputname size12 bo2 bo-rad-10 m-t-3 m-b-10">
+                                <input asp-for="CustomerName" class="bo-rad-10 sizefull txt10 p-l-20" placeholder="Full Name" />
+                            </div>
+                            <span asp-validation-for="CustomerName" class="text-danger d-block mb-3"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <!-- Phone -->
+                            <span class="txt9">Phone</span>
+                            <div class="wrap-inputphone size12 bo2 bo-rad-10 m-t-3 m-b-10">
+                                <input asp-for="CustomerPhone" class="bo-rad-10 sizefull txt10 p-l-20" placeholder="Phone Number" />
+                            </div>
+                            <span asp-validation-for="CustomerPhone" class="text-danger d-block mb-3"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <!-- Email -->
+                            <span class="txt9">Email</span>
+                            <div class="wrap-inputemail size12 bo2 bo-rad-10 m-t-3 m-b-10">
+                                <input asp-for="CustomerEmail" class="bo-rad-10 sizefull txt10 p-l-20" placeholder="Email Address" />
+                            </div>
+                            <span asp-validation-for="CustomerEmail" class="text-danger d-block mb-3"></span>
+                        </div>
+                    </div>
+
+                    <div class="wrap-btn-booking flex-c-m m-t-6">
+                        <button type="submit" class="btn3 flex-c-m size13 txt11 trans-0-4">
+                            Book Table
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

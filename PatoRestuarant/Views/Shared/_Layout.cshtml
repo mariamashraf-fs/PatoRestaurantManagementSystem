@@ -1,0 +1,382 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<User> SignInManager
+@inject UserManager<User> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<script>
+			(function(w, i, g) { w[g] = w[g] || []; if (typeof w[g].push == 'function') w[g].push(i) })
+				(window, 'G-SEKJ4E9T4H', 'google_tags_first_party');
+	</script>
+	<script async src="/s9cc/"></script>
+	<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('set', 'developer_id.dYzg1YT', true);
+			gtag('config', 'G-SEKJ4E9T4H');
+	</script>
+	<meta name="robots" content="noindex, nofollow">
+
+	<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+	<title>@RenderSection("title", required: false)</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" type="image/png" sizes="16x16" href="/images/icons/logo2.png" />
+	<link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" fetchpriority="high">
+	<link rel="stylesheet" href="/fonts/fontawesome-7/css/all.min.css" fetchpriority="high">
+	<link rel="stylesheet" href="/vendor/swiper/swiper-bundle.min.css">
+	<link rel="stylesheet" href="/vendor/flatpickr/flatpickr.min.css">
+	<link rel="stylesheet" href="/vendor/glightbox/glightbox.min.css">
+	<link rel="stylesheet" href="/css/util.css">
+	<link rel="stylesheet" href="/css/main.css">
+	<link rel="stylesheet" href="~/css/custom.css" asp-append-version="true" />
+</head>
+<body>
+
+	<header>
+		<!-- Header desktop -->
+		<div class="wrap-menu-header gradient1 trans-0-4">
+			<div class="container h-full">
+				<div class="wrap_header trans-0-3">
+					<!-- Logo -->
+					<div class="logo">
+						<a asp-controller="Home" asp-action="Index">
+							<img src="/images/icons/logo.png" alt="IMG-LOGO" data-logofixed="/images/icons/logo2.png" fetchpriority="high" decoding="sync">
+						</a>
+					</div>
+
+					<!-- Menu -->
+					<div class="wrap_menu p-l-45 p-l-0-xl">
+						<nav class="menu">
+							<ul class="main_menu">
+								<li>
+									<a asp-controller="Home" asp-action="Index">Home</a>
+								</li>
+
+								<li>
+									<a asp-controller="Menu" asp-action="Index">Menu</a>
+								</li>
+
+								<li>
+									<a asp-controller="Reservation" asp-action="Index">Reservation</a>
+								</li>
+
+								<li>
+									<a asp-controller="About" asp-action="Index">About</a>
+								</li>
+
+								<li>
+									<a asp-controller="Blog" asp-action="Index">Blog</a>
+								</li>
+
+								<li>
+									<a asp-controller="Contact" asp-action="Index">Contact</a>
+								</li>
+
+								@if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+								{
+									<li>
+										<a class="admin-nav-btn" asp-controller="AdminHome" asp-action="Index">
+											<i class="fa-solid fa-shield-halved me-2"></i> Admin
+										</a>
+									</li>
+								}
+
+								<li>
+									<div class="auth-actions-wrapper">
+										@if (SignInManager.IsSignedIn(User))
+										{
+											<a asp-controller="Account" asp-action="Index" class="nav-icon-link" title="My Profile">
+												<i class="fa fa-user"></i>
+											</a>
+
+											<form asp-controller="Account" asp-action="Logout" method="post" class="d-inline m-0">
+												<button type="submit" class="nav-logout-btn" title="Logout">
+													<i class="fa fa-sign-out-alt"></i>
+												</button>
+											</form>
+										}
+										else
+										{
+											<a asp-controller="Account" asp-action="Login" class="nav-icon-link" title="Login">
+												<i class="fa fa-sign-in-alt"></i>
+											</a>
+
+											<a asp-controller="Account" asp-action="Register" class="nav-icon-link" title="Create Account">
+												<i class="fa fa-user-plus"></i>
+											</a>
+										}
+									</div>
+								</li>
+							</ul>
+						</nav>
+					</div>
+
+					<!-- Sidebar Toggle -->
+					<div class="flex-w flex-l-m">
+						<button class="btn-show-sidebar trans-0-4"></button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Sidebar -->
+	<aside class="sidebar trans-0-4">
+		<!-- Button Hide sidebar -->
+		<button class="btn-hide-sidebar color0-hov trans-0-4"><i class="fa-solid fa-xmark"></i></button>
+
+		<!-- Menu Sidebar -->
+		<ul class="menu-sidebar p-t-95 p-b-40">
+			<li class="t-center m-b-13">
+				<a asp-controller="Home" asp-action="Index" class="txt19">Home</a>
+			</li>
+
+			<li class="t-center m-b-13">
+				<a asp-controller="Menu" asp-action="Index" class="txt19">Menu</a>
+			</li>
+
+			<li class="t-center m-b-13">
+				<a asp-controller="About" asp-action="Index" class="txt19">About</a>
+			</li>
+
+			<li class="t-center m-b-13">
+				<a asp-controller="Blog" asp-action="Index" class="txt19">Blog</a>
+			</li>
+
+			<li class="t-center m-b-20">
+				<a asp-controller="Contact" asp-action="Index" class="txt19">Contact</a>
+			</li>
+			@if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+			{
+				<li class="t-center m-b-20">
+					<a class="btn btn-outline-danger" asp-controller="AdminHome" asp-action="Index">Admin</a>
+				</li>
+			}
+			@if (SignInManager.IsSignedIn(User))
+			{
+				<li class="t-center m-b-13">
+					<a asp-controller="Account" asp-action="Index" class="txt19 color1-hov">
+						<i class="fa-solid fa-user m-r-8"></i> My Profile
+					</a>
+				</li>
+				<li class="t-center m-b-25">
+					<form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+						<button type="submit" class="txt19 text-danger style-none" style="background:none; border:none; cursor:pointer;">
+							<i class="fa-solid fa-right-from-bracket m-r-8"></i> Logout
+						</button>
+					</form>
+				</li>
+			}
+			else
+			{
+				<li class="t-center m-b-13">
+					<a asp-controller="Account" asp-action="Login" class="txt19 color1-hov">
+						<i class="fa-solid fa-right-to-bracket m-r-8"></i> Login
+					</a>
+				</li>
+				<li class="t-center m-b-25">
+					<a asp-controller="Account" asp-action="Register" class="txt19 color1-hov">
+						<i class="fa-solid fa-user-plus m-r-8"></i> Register
+					</a>
+				</li>
+			}
+
+			<li class="t-center">
+				<a asp-controller="Reservation" asp-action="Index" class="btn3 flex-c-m size13 txt11 trans-0-4 m-l-r-auto">
+					Reservation
+				</a>
+			</li>
+		</ul>
+	</aside>
+
+	@RenderBody()
+
+	<footer class="bg1">
+		<div class="container p-t-40 p-b-70">
+			<div class="row">
+				<div class="col-sm-6 col-md-4 p-t-50">
+					<h4 class="txt13 m-b-33">
+						Contact Us
+					</h4>
+
+					<ul class="m-b-70">
+						<li class="txt14 m-b-14">
+							<i class="fa-solid fa-location-dot fs-16 dis-inline-block size19" aria-hidden="true"></i>
+							Pato Restaurant, 8th Floor, New York, NY 10018
+						</li>
+
+						<li class="txt14 m-b-14">
+							<i class="fa-solid fa-phone fs-16 dis-inline-block size19" aria-hidden="true"></i>
+							(+1) 234 567 890
+						</li>
+
+						<li class="txt14 m-b-14">
+							<i class="fa-solid fa-envelope fs-13 dis-inline-block size19" aria-hidden="true"></i>
+							contact@patoplace.com
+						</li>
+					</ul>
+
+					<h4 class="txt13 m-b-32">
+						Opening Times
+					</h4>
+
+					<ul>
+						<li class="txt14">
+							09:30 AM – 11:00 PM
+						</li>
+
+						<li class="txt14">
+							Every Day
+						</li>
+					</ul>
+				</div>
+
+				<div class="col-sm-6 col-md-4 p-t-50">
+					<h4 class="txt13 m-b-33">
+						Latest Updates
+					</h4>
+
+					<div class="m-b-25">
+						<span class="fs-13 color2 m-r-5">
+							<i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+						</span>
+						<a href="#" class="txt15">
+							Pato
+						</a>
+
+						<p class="txt14 m-b-18">
+							Join us this weekend for our exclusive Truffle Pasta special! Limited portions available. Reserve your table now! 🍝🍷
+							<a href="#" class="txt15">
+								https://pato.place/menu
+							</a>
+						</p>
+
+						<span class="txt16">
+							12 Sep 2026
+						</span>
+					</div>
+
+					<div>
+						<span class="fs-13 color2 m-r-5">
+							<i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+						</span>
+						<a href="#" class="txt15">
+							Pato
+						</a>
+
+						<p class="txt14 m-b-18">
+							We are thrilled to announce our new seasonal menu. Fresh seafood, organic veggies, and authentic Italian flavors. 🐟✨
+							<a href="#" class="txt15">
+								https://pato.place/news
+							</a>
+						</p>
+
+						<span class="txt16">
+							10 Sep 2026
+						</span>
+					</div>
+				</div>
+
+				<div class="col-sm-6 col-md-4 p-t-50">
+					<h4 class="txt13 m-b-38">
+						Gallery
+					</h4>
+
+					<div class="wrap-gallery-footer flex-w">
+						<a class="item-gallery-footer wrap-pic-w glightbox" href="/images/photo-gallery-01.jpg" data-gallery="gallery-footer">
+							<img src="/images/photo-gallery-thumb-01.webp" alt="PATO GALLERY" loading="lazy" decoding="async">
+						</a>
+
+						<a class="item-gallery-footer wrap-pic-w glightbox" href="/images/photo-gallery-02.jpg" data-gallery="gallery-footer">
+							<img src="/images/photo-gallery-thumb-02.webp" alt="PATO GALLERY" loading="lazy" decoding="async">
+						</a>
+
+						<a class="item-gallery-footer wrap-pic-w glightbox" href="/images/photo-gallery-03.jpg" data-gallery="gallery-footer">
+							<img src="/images/photo-gallery-thumb-03.webp" alt="PATO GALLERY" loading="lazy" decoding="async">
+						</a>
+
+						<a class="item-gallery-footer wrap-pic-w glightbox" href="/images/photo-gallery-04.jpg" data-gallery="gallery-footer">
+							<img src="/images/photo-gallery-thumb-04.webp" alt="PATO GALLERY" loading="lazy" decoding="async">
+						</a>
+
+						<a class="item-gallery-footer wrap-pic-w glightbox" href="/images/photo-gallery-05.jpg" data-gallery="gallery-footer">
+							<img src="/images/photo-gallery-thumb-05.webp" alt="PATO GALLERY" loading="lazy" decoding="async">
+						</a>
+
+						<a class="item-gallery-footer wrap-pic-w glightbox" href="/images/photo-gallery-06.jpg" data-gallery="gallery-footer">
+							<img src="/images/photo-gallery-thumb-06.webp" alt="PATO GALLERY" loading="lazy" decoding="async">
+						</a>
+
+						<a class="item-gallery-footer wrap-pic-w glightbox" href="/images/photo-gallery-07.jpg" data-gallery="gallery-footer">
+							<img src="/images/photo-gallery-thumb-07.webp" alt="PATO GALLERY" loading="lazy" decoding="async">
+						</a>
+
+						<a class="item-gallery-footer wrap-pic-w glightbox" href="/images/photo-gallery-08.jpg" data-gallery="gallery-footer">
+							<img src="/images/photo-gallery-thumb-08.webp" alt="PATO GALLERY" loading="lazy" decoding="async">
+						</a>
+
+						<a class="item-gallery-footer wrap-pic-w glightbox" href="/images/photo-gallery-09.jpg" data-gallery="gallery-footer">
+							<img src="/images/photo-gallery-thumb-09.webp" alt="PATO GALLERY" loading="lazy" decoding="async">
+						</a>
+
+						<a class="item-gallery-footer wrap-pic-w glightbox" href="/images/photo-gallery-10.jpg" data-gallery="gallery-footer">
+							<img src="/images/photo-gallery-thumb-10.webp" alt="PATO GALLERY" loading="lazy" decoding="async">
+						</a>
+
+						<a class="item-gallery-footer wrap-pic-w glightbox" href="/images/photo-gallery-11.jpg" data-gallery="gallery-footer">
+							<img src="/images/photo-gallery-thumb-11.webp" alt="PATO GALLERY" loading="lazy" decoding="async">
+						</a>
+
+						<a class="item-gallery-footer wrap-pic-w glightbox" href="/images/photo-gallery-12.jpg" data-gallery="gallery-footer">
+							<img src="/images/photo-gallery-thumb-12.webp" alt="PATO GALLERY" loading="lazy" decoding="async">
+						</a>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="end-footer bg2">
+			<div class="container">
+				<div class="flex-sb-m flex-w p-t-22 p-b-22">
+					<div class="p-t-5 p-b-5">
+						<a href="#" class="fs-15 c-white"><i class="fa-brands fa-yelp" aria-hidden="true"></i></a>
+						<a href="#" class="fs-15 c-white"><i class="fa-brands fa-google m-l-18" aria-hidden="true"></i></a>
+						<a href="#" class="fs-15 c-white"><i class="fa-brands fa-instagram m-l-18" aria-hidden="true"></i></a>
+						<a href="#" class="fs-15 c-white"><i class="fa-brands fa-facebook m-l-18" aria-hidden="true"></i></a>
+						<a href="#" class="fs-15 c-white"><i class="fa-brands fa-x-twitter m-l-18" aria-hidden="true"></i></a>
+					</div>
+
+					<div class="txt17 p-r-20 p-t-5 p-b-5">
+						&copy; <span id="copyright-year">2026</span> Pato Restaurant. All rights reserved.
+						<span class="txt18 m-l-10" style="color: #666;">
+							| Developed by Mariam Ashraf
+						</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Back to top -->
+	<div class="btn-back-to-top bg0-hov" id="myBtn">
+		<span class="symbol-btn-back-to-top">
+			<i class="fa-solid fa-angles-up" aria-hidden="true"></i>
+		</span>
+	</div>
+
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+	<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+	<script src="/vendor/swiper/swiper-bundle.min.js"></script>
+	<script src="/vendor/flatpickr/flatpickr.min.js"></script>
+	<script src="/vendor/glightbox/glightbox.min.js"></script>
+	<script src="/js/swiper-custom.js"></script>
+	<script src="/js/main.js"></script>
+
+	@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

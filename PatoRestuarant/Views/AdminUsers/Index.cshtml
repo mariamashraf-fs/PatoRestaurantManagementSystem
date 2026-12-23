@@ -1,0 +1,266 @@
+﻿@model PatoRestuarant.Models.ViewModels.UsersDashboardViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "User Management";
+}
+
+<!-- Breadcrumb -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="page-breadcrumb-custom d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+                <h4 class="breadcrumb-title mb-1">User Management</h4>
+                <nav aria-label="breadcrumb">
+                    <ul class="custom-breadcrumb">
+                        <li>
+                            <a asp-controller="Home" asp-action="Index">
+                                <i class="fa fa-globe me-1"></i> Website Home
+                            </a>
+                        </li>
+                        <li class="breadcrumb-separator">
+                            <i class="fa fa-chevron-right"></i>
+                        </li>
+                        <li>
+                            <a asp-controller="AdminHome" asp-action="Index">
+                                <i class="fa fa-tachometer-alt me-1"></i> Admin Home
+                            </a>
+                        </li>
+                        <li class="breadcrumb-separator">
+                            <i class="fa fa-chevron-right"></i>
+                        </li>
+                        <li class="active-item">
+                            Users
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center" role="alert" style="border-radius: 12px;">
+        <i class="fa fa-check-circle fs-4 me-2"></i>
+        <div>@TempData["SuccessMessage"]</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center" role="alert" style="border-radius: 12px;">
+        <i class="fa fa-exclamation-triangle fs-4 me-2"></i>
+        <div>@TempData["ErrorMessage"]</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card-modern">
+            <div>
+                <div class="stat-value">@Model.TotalUsers</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-icon-wrapper stat-icon-users">
+                <i class="fa fa-users"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card-modern">
+            <div>
+                <div class="stat-value">@Model.TotalAdmins</div>
+                <div class="stat-label">Administrators</div>
+            </div>
+            <div class="stat-icon-wrapper stat-icon-admins">
+                <i class="fa fa-key"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card-modern">
+            <div>
+                <div class="stat-value">@Model.TotalEmployees</div>
+                <div class="stat-label">Employees</div>
+            </div>
+            <div class="stat-icon-wrapper stat-icon-employees">
+                <i class="fa fa-id-badge"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card-modern">
+            <div>
+                <div class="stat-value">@Model.TotalCustomers</div>
+                <div class="stat-label">Customers</div>
+            </div>
+            <div class="stat-icon-wrapper stat-icon-customers">
+                <i class="fa fa-user"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search & Filter Card -->
+<div class="card mb-4" style="border-radius: 16px; border: 1px solid #edf2f7; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+    <div class="card-body p-3">
+        <form method="get" asp-action="Index" class="row g-2 align-items-center">
+            <div class="col-md-6 col-lg-7">
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0" style="border-radius: 10px 0 0 10px;"><i class="fa fa-search"></i></span>
+                    <input type="text" name="search" value="@Model.SearchQuery" class="form-control bg-light border-start-0" placeholder="Search by name, email, or phone..." style="border-radius: 0 10px 10px 0;">
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <select name="role" class="form-select bg-light" style="border-radius: 10px;">
+                    <option value="All" selected="@(string.IsNullOrEmpty(Model.RoleFilter) || Model.RoleFilter == "All")">All Roles</option>
+                    <option value="Admin" selected="@(Model.RoleFilter == "Admin")">Admin</option>
+                    <option value="Employee" selected="@(Model.RoleFilter == "Employee")">Employee</option>
+                    <option value="Customer" selected="@(Model.RoleFilter == "Customer")">Customer</option>
+                </select>
+            </div>
+            <div class="col-md-2 col-lg-2 d-flex gap-2">
+                <button type="submit" class="btn btn-dark w-100" style="border-radius: 10px; font-weight: 600;">Filter</button>
+                @if (!string.IsNullOrEmpty(Model.SearchQuery) || (!string.IsNullOrEmpty(Model.RoleFilter) && Model.RoleFilter != "All"))
+                {
+                    <a asp-action="Index" class="btn btn-outline-secondary" style="border-radius: 10px;" title="Reset"><i class="fa fa-sync-alt"></i></a>
+                }
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Users Table -->
+<div class="table-container-modern">
+    <div class="table-header-custom">
+        <h5 class="table-title">Registered Accounts (@Model.Users.Count())</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table custom-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Email Address</th>
+                    <th>Phone Number</th>
+                    <th>Role</th>
+                    <th>Joined Date</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Users != null && Model.Users.Any())
+                {
+                    foreach (var item in Model.Users)
+                    {
+                        string initials = !string.IsNullOrWhiteSpace(item.FullName)
+                            ? string.Join("", item.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(s => s[0]))
+                            : "U";
+
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="user-avatar">
+                                        @initials.ToUpper()
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark">@item.FullName</div>
+                                        <small class="text-muted">ID: #@item.Id</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <a href="mailto:@item.Email" class="text-decoration-none text-muted">
+                                    <i class="fa fa-envelope me-1"></i>@item.Email
+                                </a>
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(item.PhoneNumber))
+                                {
+                                    <span><i class="fa fa-phone me-1 text-muted"></i>@item.PhoneNumber</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">--</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.Role == "Admin")
+                                {
+                                    <span class="badge-role badge-role-admin"><i class="fa fa-shield-alt"></i> Admin</span>
+                                }
+                                else if (item.Role == "Employee")
+                                {
+                                    <span class="badge-role badge-role-employee"><i class="fa fa-id-badge"></i> Employee</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-role badge-role-customer"><i class="fa fa-user"></i> Customer</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="text-muted"><i class="fa fa-calendar-alt me-1"></i>@item.CreatedAt.ToString("MMM dd, yyyy")</span>
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="action-btn action-btn-view" title="View Profile">
+                                        <i class="fa fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="action-btn action-btn-edit" title="Edit User">
+                                        <i class="fa fa-pencil-alt"></i>
+                                    </a>
+
+                                    @if (item.Role != "Admin")
+                                    {
+                                        <button type="button" class="action-btn action-btn-delete" data-bs-toggle="modal" data-bs-target="#deleteModal-@item.Id" title="Delete User">
+                                            <i class="fa fa-trash-alt"></i>
+                                        </button>
+                                    }
+                                </div>
+
+                                @if (item.Role != "Admin")
+                                {
+                                    <div class="modal fade text-start" id="deleteModal-@item.Id" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content" style="border-radius: 16px; border: none; overflow: hidden;">
+                                                <div class="modal-header bg-danger text-white">
+                                                    <h5 class="modal-title"><i class="fa fa-exclamation-triangle me-1"></i> Confirm Delete</h5>
+                                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body p-4">
+                                                    <p>Are you sure you want to delete user <strong>@item.FullName</strong> (<code>@item.Email</code>)?</p>
+                                                    <p class="text-danger small mb-0"><i class="fa fa-info-circle me-1"></i> This action cannot be undone.</p>
+                                                </div>
+                                                <div class="modal-footer bg-light">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 8px;">Cancel</button>
+                                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                                        @Html.AntiForgeryToken()
+                                                        <button type="submit" class="btn btn-danger" style="border-radius: 8px;">Delete Permanently</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <div class="text-muted">
+                                <i class="fa fa-search fs-1 d-block mb-2 text-secondary"></i>
+                                <h6>No users found</h6>
+                                <p class="small mb-0">Try changing your search terms or filter criteria.</p>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

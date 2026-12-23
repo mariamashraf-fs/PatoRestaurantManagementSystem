@@ -1,0 +1,282 @@
+﻿@model List<Reservation>
+
+@{
+    Layout = "_AdminLayout";
+    var totalReservations = Model.Count();
+    var pendingReservations = Model.Count(r => r.Status == ReservationStatus.Pending);
+    var confirmedReservations = Model.Count(r => r.Status == ReservationStatus.Confirmed);
+    var completedReservations = Model.Count(r => r.Status == ReservationStatus.Completed);
+    var cancelledReservations = Model.Count(r => r.Status == ReservationStatus.Cancelled);
+}
+
+@section BreadCrumb {
+    <div class="row px-3 mt-3">
+        <div class="col-12">
+            <div class="page-breadcrumb-custom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="breadcrumb-title d-flex align-items-center gap-2">
+                    <i class="fa fa-calendar-check" style="color: #3b82f6; font-size: 1.15rem;"></i>
+                    <span>Reservation Dashboard</span>
+                </div>
+
+                <nav aria-label="breadcrumb">
+                    <ul class="custom-breadcrumb">
+                        <li>
+                            <a asp-controller="Home" asp-action="Index">
+                                <i class="fa fa-globe me-1"></i> Website Home
+                            </a>
+                        </li>
+                        <li class="breadcrumb-separator">
+                            <i class="fa fa-chevron-right"></i>
+                        </li>
+                        <li>
+                            <a asp-controller="AdminHome" asp-action="Index">
+                                <i class="fa fa-tachometer-alt me-1"></i> Admin Home
+                            </a>
+                        </li>
+                        <li class="breadcrumb-separator">
+                            <i class="fa fa-chevron-right"></i>
+                        </li>
+                        <li class="active-item">
+                            All Reservations
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="container-fluid">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show alert-modern mb-4" role="alert">
+            <i class="fa fa-check-circle me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Statistics Cards -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-3 mb-4">
+        <!-- Total Reservations -->
+        <div class="col">
+            <div class="stat-card-modern card-total h-100">
+                <div>
+                    <div class="stat-label-modern">Total</div>
+                    <div class="stat-number-modern">@totalReservations</div>
+                </div>
+                <div class="icon-box-modern icon-box-total">
+                    <i class="mdi mdi-calendar-clock"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Requests -->
+        <div class="col">
+            <div class="stat-card-modern card-pending h-100">
+                <div>
+                    <div class="stat-label-modern">Pending</div>
+                    <div class="stat-number-modern" style="color: #d97706;">@pendingReservations</div>
+                </div>
+                <div class="icon-box-modern icon-box-pending">
+                    <i class="fas fa-hourglass-half"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmed Bookings -->
+        <div class="col">
+            <div class="stat-card-modern card-confirmed h-100">
+                <div>
+                    <div class="stat-label-modern">Confirmed</div>
+                    <div class="stat-number-modern" style="color: #059669;">@confirmedReservations</div>
+                </div>
+                <div class="icon-box-modern icon-box-confirmed">
+                    <i class="mdi mdi-check-circle"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completed Bookings -->
+        <div class="col">
+            <div class="stat-card-modern card-completed h-100">
+                <div>
+                    <div class="stat-label-modern">Completed</div>
+                    <div class="stat-number-modern" style="color: #2563eb;">@completedReservations</div>
+                </div>
+                <div class="icon-box-modern icon-box-completed">
+                    <i class="mdi mdi-checkbox-multiple-marked-circle"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cancelled Bookings -->
+        <div class="col">
+            <div class="stat-card-modern card-cancelled h-100">
+                <div>
+                    <div class="stat-label-modern">Cancelled</div>
+                    <div class="stat-number-modern" style="color: #dc2626;">@cancelledReservations</div>
+                </div>
+                <div class="icon-box-modern icon-box-cancelled">
+                    <i class="mdi mdi-close-circle-outline"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reservations Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="dashboard-card p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                    <div>
+                        <h3 class="fw-bold mb-1" style="color: #0f172a;">Manage Table Reservations</h3>
+                        <p class="text-muted mb-0 small">Approve, cancel, edit, or remove customer table reservations.</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="zero_config" class="table table-modern align-middle text-center">
+                        <thead>
+                            <tr>
+                                <th class="text-start">Customer</th>
+                                <th>Phone</th>
+                                <th>Date & Time</th>
+                                <th>Guests</th>
+                                <th>Status</th>
+                                <th>Table</th>
+                                <th class="text-center" style="min-width: 160px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Any())
+                            {
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <!-- Customer -->
+                                        <td class="text-start">
+                                            <span class="fw-bold text-dark">@item.CustomerName</span>
+                                        </td>
+
+                                        <!-- Phone -->
+                                        <td>
+                                            <span class="text-muted small">@item.CustomerPhone</span>
+                                        </td>
+
+                                        <!-- Date & Time -->
+                                        <td>
+                                            <div class="text-dark fw-semibold">@item.ReservationDate.ToString("MMM dd, yyyy")</div>
+                                            <div class="text-muted small">@item.StartTime.ToString(@"hh\:mm")</div>
+                                        </td>
+
+                                        <!-- Guests -->
+                                        <td>
+                                            <span class="badge bg-light text-secondary border">
+                                                <i class="fa fa-user me-1"></i> @item.GuestCount
+                                            </span>
+                                        </td>
+
+                                        <!-- Status -->
+                                        <td>
+                                            @if (item.Status == ReservationStatus.Pending)
+                                            {
+                                                <span class="pill-badge pill-pending">Pending</span>
+                                            }
+                                            else if (item.Status == ReservationStatus.Confirmed)
+                                            {
+                                                <span class="pill-badge pill-approved">Confirmed</span>
+                                            }
+                                            else if (item.Status == ReservationStatus.Cancelled)
+                                            {
+                                                <span class="pill-badge pill-danger">Cancelled</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="pill-badge pill-primary">Completed</span>
+                                            }
+                                        </td>
+
+                                        <!-- Assigned Table -->
+                                        <td>
+                                            @if (item.Table != null)
+                                            {
+                                                <span class="badge bg-light text-dark border fw-bold">#@item.TableId</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted small">—</span>
+                                            }
+                                        </td>
+
+                                        <!-- Combined Actions -->
+                                        <td class="text-center">
+                                            <div class="d-flex justify-content-center align-items-center gap-1">
+                                                @if (item.Status == ReservationStatus.Pending)
+                                                {
+                                                    <form asp-controller="AdminReservations" asp-action="ChangeStatus" method="post" class="d-inline m-0">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@item.Id" />
+                                                        <input type="hidden" name="status" value="@ReservationStatus.Confirmed" />
+                                                        <button type="submit" class="action-btn action-btn-approve" title="Confirm Reservation">
+                                                            <i class="fas fa-check"></i>
+                                                        </button>
+                                                    </form>
+                                                }
+                                                else if (item.Status == ReservationStatus.Confirmed)
+                                                {
+                                                    <form asp-controller="AdminReservations" asp-action="ChangeStatus" method="post" class="d-inline m-0">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@item.Id" />
+                                                        <input type="hidden" name="status" value="@ReservationStatus.Completed" />
+                                                        <button type="submit" class="action-btn action-btn-complete" title="Mark as Completed">
+                                                            <i class="fa fa-check-circle"></i>
+                                                        </button>
+                                                    </form>
+
+                                                    <form asp-controller="AdminReservations" asp-action="ChangeStatus" method="post" class="d-inline m-0">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@item.Id" />
+                                                        <input type="hidden" name="status" value="@ReservationStatus.Cancelled" />
+                                                        <button type="submit" class="action-btn action-btn-unapprove" title="Cancel Reservation">
+                                                            <i class="fas fa-ban"></i>
+                                                        </button>
+                                                    </form>
+                                                }
+
+                                                @if (item.Status == ReservationStatus.Pending || item.Status == ReservationStatus.Confirmed)
+                                                {
+                                                    <div style="width: 1px; height: 20px; background-color: #e2e8f0; margin: 0 4px;"></div>
+                                                }
+
+                                                <!-- Delete Button -->
+                                                <form asp-controller="AdminReservations" asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline m-0">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="action-btn action-btn-delete" onclick="return confirm('Are you sure you want to delete this reservation?')" title="Delete Reservation">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="7" class="text-center py-5">
+                                        <i class="fas fa-calendar-times fa-2x text-muted mb-3 d-block"></i>
+                                        <span class="text-muted fw-bold">No reservations found.</span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
